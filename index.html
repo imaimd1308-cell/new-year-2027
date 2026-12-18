@@ -844,8 +844,10 @@
   /* 시차 패럴랙스용 레이어 캔버스(여유 마진 포함) */
   var LM = 56;
   var layFar = document.createElement('canvas');
-  var layMid = document.createElement('canvas');
   var layNear = document.createElement('canvas');
+  var aurCv = document.createElement('canvas');
+  var aurx = aurCv.getContext('2d');
+  var AUR_SCALE = 0.25, AUR_HF = 0.72;
   var moonCv = document.createElement('canvas');
   var moonPad = 60;
   var layout = { groundY: 500, moonX: 300, moonY: 110, moonR: 30, houseX: 60, houseS: 1 };
@@ -1078,9 +1080,8 @@
 
   function buildLayers(){
     var gy = layout.groundY;
-    var s = layout.houseS;
 
-    /* ── 먼 레이어: 밤하늘 · 달빛 번짐 · 먼 능선 ── */
+    /* ── 먼 레이어: 밤하늘 · 달빛 · 먼 능선 · 눈 덮인 언덕 · 소나무 숲 · 아늑한 집 ── */
     var gf = prepLayer(layFar);
     var sky = gf.createLinearGradient(0, 0, 0, gy);
     sky.addColorStop(0, '#040819');
@@ -1103,32 +1104,32 @@
     fillHill(gf, gy - 26, 18, 0.8, '#1a2a58');
     fillHill(gf, gy - 8, 14, 2.2, '#20316a');
 
-    /* ── 중간 레이어: 눈 덮인 언덕 · 소나무 숲 · 아늑한 집 ── */
-    var gm = prepLayer(layMid);
-    fillHill(gm, gy - 18, 20, 5.1, '#3c468c');
-    var gg = gm.createLinearGradient(0, gy - 10, 0, H + LM);
+    /* 같은 레이어에 이어서: 눈 덮인 언덕 … */
+    fillHill(gf, gy - 18, 20, 5.1, '#3c468c');
+    var gg = gf.createLinearGradient(0, gy - 10, 0, H + LM);
     gg.addColorStop(0, '#8b88c6');
     gg.addColorStop(0.14, '#565ba0');
     gg.addColorStop(0.5, '#2b3374');
     gg.addColorStop(1, '#131a46');
-    fillHill(gm, gy, 13, 1.1, gg);
-    gm.save();
-    gm.globalCompositeOperation = 'lighter';
-    var ms = gm.createRadialGradient(layout.moonX, gy + 36, 0, layout.moonX, gy + 36, Math.max(W * 0.34, 180));
+    fillHill(gf, gy, 13, 1.1, gg);
+    gf.save();
+    gf.globalCompositeOperation = 'lighter';
+    var ms = gf.createRadialGradient(layout.moonX, gy + 36, 0, layout.moonX, gy + 36, Math.max(W * 0.34, 180));
     ms.addColorStop(0, 'rgba(180,190,255,.30)');
     ms.addColorStop(1, 'rgba(180,190,255,0)');
-    gm.fillStyle = ms;
-    gm.fillRect(-LM, gy - 16, W + LM * 2, H - gy + LM * 2);
-    gm.restore();
-    gm.strokeStyle = 'rgba(210,222,255,.34)';
-    gm.lineWidth = 1.8;
-    hillTop(gm, gy, 13, 1.1);
-    gm.stroke();
-    drawPine(gm, W * 0.88, gy + 12, 130 * s);
-    drawPine(gm, W * 0.945, gy + 16, 96 * s);
-    drawPine(gm, W * 0.842, gy + 8, 70 * s);
-    drawPine(gm, layout.houseX + 92 * s, gy + 10, 58 * s);
-    drawHouse(gm, layout.houseX, gy + 22 * s, s);
+    gf.fillStyle = ms;
+    gf.fillRect(-LM, gy - 16, W + LM * 2, H - gy + LM * 2);
+    gf.restore();
+    gf.strokeStyle = 'rgba(210,222,255,.34)';
+    gf.lineWidth = 1.8;
+    hillTop(gf, gy, 13, 1.1);
+    gf.stroke();
+    var s = layout.houseS;
+    drawPine(gf, W * 0.88, gy + 12, 130 * s);
+    drawPine(gf, W * 0.945, gy + 16, 96 * s);
+    drawPine(gf, W * 0.842, gy + 8, 70 * s);
+    drawPine(gf, layout.houseX + 92 * s, gy + 10, 58 * s);
+    drawHouse(gf, layout.houseX, gy + 22 * s, s);
 
     /* ── 가까운 레이어: 앞쪽 눈 둔덕 ── */
     var gn = prepLayer(layNear);
@@ -1232,6 +1233,8 @@
     fxc.style.width = W + 'px'; fxc.style.height = H + 'px';
     bgx.setTransform(DPR, 0, 0, DPR, 0, 0);
     fxx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    aurCv.width = Math.max(1, Math.ceil(W * AUR_SCALE));
+    aurCv.height = Math.max(1, Math.ceil(H * AUR_HF * AUR_SCALE));
     layout = computeLayout();
     buildLayers();
     buildMoon();
@@ -1342,10 +1345,13 @@
   }
 
   function drawAurora(t){
-    var stripW = Math.max(4, W / 190);
+    var aw = aurCv.width, ah = aurCv.height;
+    aurx.setTransform(1, 0, 0, 1, 0, 0);
+    aurx.clearRect(0, 0, aw, ah);
+    aurx.setTransform(AUR_SCALE, 0, 0, AUR_SCALE, 0, 0);
+    var stripW = Math.max(6, W / 130);
     var shiftX = cam.ax * 0.12;
-    bgx.save();
-    bgx.globalCompositeOperation = 'lighter';
+    aurx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < ribbons.length; i++){
       var rb = ribbons[i];
       var baseY = rb.baseF * H;
@@ -1361,10 +1367,16 @@
         var shimmer = 0.5 + 0.5 * Math.sin(wx * 3.9 - t * 2.1 + rb.phase);
         var a = rb.strength * (0.38 + 0.50 * flow + 0.20 * shimmer);
         if (a < 0.03) continue;
-        bgx.globalAlpha = Math.min(1, a);
-        bgx.drawImage(rb.sprite, x, y, stripW + 1.6, maxH * hmod);
+        aurx.globalAlpha = Math.min(1, a);
+        aurx.drawImage(rb.sprite, x, y, stripW + 2, maxH * hmod);
       }
     }
+    aurx.globalAlpha = 1;
+    // 1/4 해상도로 그린 오로라를 화면에 부드럽게 합성(가벼운 발광)
+    bgx.save();
+    bgx.globalCompositeOperation = 'lighter';
+    bgx.globalAlpha = 1;
+    bgx.drawImage(aurCv, 0, 0, aw / AUR_SCALE, ah / AUR_SCALE);
     bgx.restore();
     bgx.globalAlpha = 1;
   }
@@ -1451,7 +1463,7 @@
     bgx.restore();
 
     drawMeteors(t, dt);
-    drawLayer(layMid, 0.62);
+    drawLayer(layFar, 0.42);
     drawLayer(layNear, 1.0);
     drawDust(t, dt);
     drawSnow(t, dt);
