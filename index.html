@@ -502,7 +502,8 @@
   }
   .started .portrait-wrap{
     opacity:1;pointer-events:auto;
-    animation:popIn .95s cubic-bezier(.2,1.35,.35,1) .02s both;
+    /* 액자가 뽁 올라와 제자리에서 똑바로 고정되는 시간 — 끝난 뒤 0.1초 여유를 두고 영상 재생(JS가 이 값을 읽어 timing을 맞춘다) */
+    animation:popIn .65s cubic-bezier(.2,1.35,.35,1) .02s both;
   }
   @keyframes popIn{
     0%{opacity:0;transform:translateY(26%) scale(.10) rotate(-12deg)}
@@ -616,9 +617,9 @@
     background:rgba(245,208,97,.09);
     box-shadow:inset 0 0 14px rgba(245,208,97,.08);
   }
-  /* 영상 액자 오른쪽 위 모서리의 작은 다시 보기 아이콘(영상이 시작된 뒤에만 보인다) */
+  /* 영상 액자 오른쪽 아래 모서리의 작은 다시 보기 아이콘(영상이 시작된 뒤에만 보인다) */
   .frame-replay{
-    position:absolute;top:10px;right:10px;z-index:6;
+    position:absolute;bottom:10px;right:10px;z-index:6;
     width:34px;height:34px;padding:0;border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;
     font-family:inherit;font-size:19px;font-weight:700;line-height:1;color:#ffe9a8;
@@ -1325,7 +1326,7 @@
         <label class="gb-label" for="gbNickname">나는 누구일까요? (별명 또는 한 줄 소개 · 15자 이내)</label>
         <div class="gb-field">
           <input class="gb-input" id="gbNickname" type="text" maxlength="15" required autocomplete="off" enterkeyhint="next"
-            placeholder="예: 만돌이, AI반 단발머리, 충고 후배">
+            placeholder="예: 이름, 별명, AI반 수강생, 충고 36회">
           <span class="gb-count" id="gbCount" aria-live="polite">0/15</span>
         </div>
       </div>
@@ -1361,6 +1362,7 @@
   var hero = document.getElementById('hero');
   var giftBtn = document.getElementById('giftBtn');
   var video = document.getElementById('greetingVideo');
+  var portrait = document.getElementById('portrait');
   var celebrationAudio = document.getElementById('celebrationAudio');
   var photoMotion = document.getElementById('photoMotion');
   var frame = document.getElementById('frame');
@@ -2458,7 +2460,7 @@
   /* ── 시작: 복상자 오프닝 연출(약 2.35초) 후 started 단계로 전환해 영상 재생 ── */
   var OPENING_MS = 2350;   // 오프닝 전체 길이(ms) — 폭죽 연쇄(0.95~2.36초)를 충분히 즐긴 뒤 전환
   var LID_POP_MS = 950;    // 뚜껑이 펑! 열리는 시점(ms) — 양이 오른쪽 눈밭에 착지해 박수
-  var PLAY_DELAY_MS = 100; // started 전환 뒤 포스터를 잠깐 보여 주고 재생 시작(ms) → 영상은 클릭+2.45초에 시작
+  var PLAY_SETTLE_MS = 100; // 액자가 똑바로 고정된 뒤 영상 재생까지 여유(ms) → 영상은 클릭+약 3.1초에 시작
   var isOpening = false;
   var openingTimers = [];
   var openPos = { x: 0, y: 0 };
@@ -2502,7 +2504,7 @@
   /* 복상자 오프닝 효과음: 클릭 핸들러 안에서 동기적으로 play()를 호출해
      모바일에서도 차단되지 않게 한다. 파일 앞 0.43초는 상자가 부풀어 오르는 소리,
      0.95초에 '펑' 터지고 1.02초쯤 환호성이 올라 1.2~2.36초 연쇄 폭죽이 이어지며
-     2.4~4.8초 잔불 여운이 영상 목소리(클릭+약 2.6초)를 덮지 않게 낮게 깔린다. */
+     2.4~4.8초 잔불 여운이 영상 목소리(클릭+약 3.1초)를 덮지 않게 낮게 깔린다. */
   function playCelebration(){
     if (!celebrationAudio) return;
     try { celebrationAudio.pause(); } catch (e){}
@@ -2526,7 +2528,38 @@
     try { celebrationAudio.currentTime = 0; } catch (e){}
   }
 
-  /* 오프닝 완료: started 단계로 전환하고 영상을 재생한다 */
+  function cssTimeMs(v){
+    v = (v || '').trim();
+    if (v.slice(-2) === 'ms') return parseFloat(v) || 0;
+    if (v.slice(-1) === 's') return (parseFloat(v) || 0) * 1000;
+    return parseFloat(v) || 0;
+  }
+
+  /* 액자(.portrait-wrap)의 popIn 등장 애니메이션이 끝나 회전·흔들림 없이 똑바로 고정된 뒤
+     약 0.1초 여유를 두고 영상을 재생한다. animationend를 기준으로 하고,
+     애니메이션이 꺼진 설정(모션 줄이기)이나 이벤트가 오지 않을 때를 위해 폴백 타이머도 둔다. */
+  function playAfterFrameSettle(){
+    var played = false;
+    function fire(){
+      if (played) return;
+      played = true;
+      portrait.removeEventListener('animationend', onPopInEnd);
+      restartVideo();
+    }
+    function onPopInEnd(e){
+      if (e.target !== portrait || e.animationName !== 'popIn') return;
+      portrait.removeEventListener('animationend', onPopInEnd);
+      openingTimers.push(setTimeout(fire, PLAY_SETTLE_MS));
+    }
+    // CSS(.started .portrait-wrap)에 적힌 popIn의 duration·delay를 읽어 실제 고정 시점을 계산한다
+    var cs = window.getComputedStyle(portrait);
+    var hasPopIn = (cs.animationName || '').indexOf('popIn') !== -1;
+    var animMs = hasPopIn ? cssTimeMs(cs.animationDuration) + cssTimeMs(cs.animationDelay) : 0;
+    portrait.addEventListener('animationend', onPopInEnd);
+    openingTimers.push(setTimeout(fire, animMs + PLAY_SETTLE_MS + (hasPopIn ? 250 : 0)));
+  }
+
+  /* 오프닝 완료: started 단계로 전환하고, 액자가 완전히 고정된 뒤 영상을 재생한다 */
   function finishOpening(){
     if (!isOpening) return;
     isOpening = false;
@@ -2541,8 +2574,8 @@
     shellTimers.push(setTimeout(function(){ launchShell(W * 0.5, H * 0.09, 4, bx, by - 8); }, 210));
     shellTimers.push(setTimeout(function(){ launchShell(W * rand(0.18, 0.82), H * 0.13, 6, bx, by - 8); }, 340));
 
-    // 포스터가 잠깐 보인 직후 영상 재생 시작(거부되면 restartVideo가 안내 토스트)
-    openingTimers.push(setTimeout(function(){ restartVideo(); }, PLAY_DELAY_MS));
+    // 액자가 완전히 고정된 직후(약 0.1초 여유) 영상 재생 시작(거부되면 restartVideo가 안내 토스트)
+    playAfterFrameSettle();
   }
 
   function start(){
