@@ -700,6 +700,12 @@
   }
   /* 하단 고정 카톡 공유 바의 실제 높이(--share-h)만큼 아래 여백을 비워 방명록 버튼이 겹치지 않게 한다 */
   .share-mode .stage{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--share-h, 54px) + 28px)}
+  /* 공유 모드 + 낮은 휴대폰 높이: 두 줄 안내 문구가 배경 소나무에 닿지 않도록 아래쪽 여백과 패널 간격을 줄여 문구를 아래로 내린다 */
+  @media (max-height:860px){
+    .share-mode .stage{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--share-h, 54px) + 18px)}
+    .share-mode .panel{padding-top:4px;gap:8px}
+    .share-mode .greeting-note{margin-bottom:6px}
+  }
   .share-btn{
     width:100%;height:54px;border:0;border-radius:16px;
     font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
