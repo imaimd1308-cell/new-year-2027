@@ -462,6 +462,7 @@
     margin:0;font-size:clamp(17px,4.8vw,21px);font-weight:700;
     color:var(--gold-pale);letter-spacing:.02em;
     text-shadow:0 0 14px rgba(245,208,97,.42);
+    text-align:center;line-height:1.35;word-break:keep-all;max-width:13em;padding:0 4px;
     animation:blink 2.2s ease-in-out infinite;
   }
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.62}}
@@ -662,6 +663,28 @@
     opacity:1;visibility:visible;
   }
   .started .greeting-note{animation:noteIn .5s ease both}
+
+  /* 첫 화면 전용: 영상 오프닝 없이 방명록으로 바로 들어가는 버튼.
+     초기 화면(.stage:not(.started))에만 보이고, 오프닝이 시작되면 사라진 뒤 시작 뒤에는 자리를 차지하지 않는다. */
+  .cover-gb{
+    flex:0 0 auto;width:100%;display:flex;justify-content:center;z-index:5;
+    margin:0 0 clamp(4px,1dvh,8px);
+  }
+  .cover-gb-btn{
+    height:36px;padding:0 16px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.55);
+    background:rgba(8,14,38,.32);
+    color:#f1e4bd;font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.02em;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+    text-shadow:0 1px 3px rgba(8,12,28,.8);
+    box-shadow:inset 0 0 10px rgba(245,208,97,.06);
+    transition:transform .12s ease, border-color .2s ease, background .2s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .cover-gb-btn:active{transform:scale(.96);background:rgba(245,208,97,.12)}
+  .cover-gb-btn:focus-visible{outline:2px solid var(--gold-pale);outline-offset:3px}
+  .stage.opening .cover-gb{opacity:0;pointer-events:none;transition:opacity .15s ease}
+  .stage.started .cover-gb{display:none}
   @keyframes noteIn{
     0%{opacity:.5;transform:scale(.95)}
     55%{opacity:1;transform:scale(1.045)}
@@ -817,10 +840,30 @@
   .gb-list-refresh{appearance:none;border:1px solid rgba(212,175,55,.5);background:rgba(245,208,97,.08);color:var(--gold-pale);border-radius:999px;height:30px;padding:0 10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
   .gb-list-refresh:active{transform:scale(.95)}
   .gb-list-refresh[disabled]{opacity:.55}
+  /* 방명록 목록 위 별명·내용 검색 한 줄 */
+  .gb-search{position:relative;flex:0 0 auto;margin:8px 0 0}
+  .gb-search::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;opacity:.7;pointer-events:none}
+  .gb-search-input{
+    width:100%;height:38px;padding:0 12px 0 32px;border-radius:11px;
+    border:1px solid rgba(212,175,55,.45);
+    background:rgba(5,10,30,.72);color:#fff8e2;
+    font-family:inherit;font-size:13.5px;font-weight:600;
+    outline:none;-webkit-appearance:none;appearance:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .gb-search-input::-webkit-search-cancel-button,.gb-search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+  .gb-search-input::placeholder{color:#7f8bb0;font-weight:400;font-size:12.5px}
+  .gb-search-input:focus{border-color:#f5d061;box-shadow:0 0 0 3px rgba(245,208,97,.18)}
   .gb-list{flex:1 1 auto;flex-shrink:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     margin:9px -4px 0 0;padding:0 4px 2px 0;max-height:min(50vh, 420px)}
   .gb-dialog > .gb-list{flex:1 1 auto;flex-shrink:1}
-  .gb-backdrop.gb-kbd .gb-list-head,.gb-backdrop.gb-kbd .gb-list,.gb-backdrop.gb-kbd .gb-reply-note{display:none}
+  .gb-backdrop.gb-kbd .gb-search,.gb-backdrop.gb-kbd .gb-list-head,.gb-backdrop.gb-kbd .gb-list,.gb-backdrop.gb-kbd .gb-reply-note{display:none}
+  /* 검색칸에 입력 중일 때는 가상 키패드가 올라와도 검색칸과 걸러진 목록만 남긴다 */
+  .gb-backdrop.gb-kbd.gb-searching .gb-search{display:block}
+  .gb-backdrop.gb-kbd.gb-searching .gb-list-head{display:flex}
+  .gb-backdrop.gb-kbd.gb-searching .gb-list{display:block}
+  .gb-backdrop.gb-kbd.gb-searching .gb-eyebrow,.gb-backdrop.gb-kbd.gb-searching .gb-title,
+  .gb-backdrop.gb-kbd.gb-searching #gbForm,.gb-backdrop.gb-kbd.gb-searching .gb-reply-note{display:none}
   /* 답글 모드 + 키패드: 원댓글 원문 배너·별명·답글 입력칸·답글 달기 버튼이 잘림 없이 한눈에 들어오도록 헤더를 압축한다 */
   .gb-backdrop.gb-kbd.gb-replying .gb-dialog{padding:10px 14px 10px}
   .gb-backdrop.gb-kbd.gb-replying .gb-eyebrow{margin:0 0 1px;font-size:10.5px;line-height:1.2}
@@ -876,6 +919,9 @@
     .gb-list-head{margin-top:10px;padding-top:9px}
     .gb-list-title{font-size:13px}
     .gb-list-refresh{height:28px;padding:0 9px;font-size:12px}
+    .gb-search{margin-top:7px}
+    .gb-search-input{height:36px;font-size:16px}
+    .gb-search-input::placeholder{font-size:13px}
     .gb-list{max-height:40dvh;margin-top:7px}
     .gb-item{padding:9px 10px;border-radius:12px;margin-bottom:7px}
     .gb-item-nick{font-size:13.5px}
@@ -900,6 +946,7 @@
   .admin-mode .gb-backdrop.gb-replying .gb-title,
   .admin-mode .gb-backdrop.gb-replying .gb-nick,
   .admin-mode .gb-backdrop.gb-replying .gb-reply-note,
+  .admin-mode .gb-backdrop.gb-replying .gb-search,
   .admin-mode .gb-backdrop.gb-replying .gb-list-head,
   .admin-mode .gb-backdrop.gb-replying .gb-list{display:none}
 
@@ -1228,7 +1275,7 @@
       </button>
       </div>
 
-      <p class="hint-main">복상자를 눌러 보세요</p>
+      <p class="hint-main">복상자를 누르면 시디놀의 영상 인사가 나옵니다</p>
     </div>
 
     <div class="beam" aria-hidden="true"></div>
@@ -1256,6 +1303,10 @@
   <audio id="celebrationAudio" src="assets/celebration.mp3?v=2" preload="auto" playsinline aria-hidden="true"></audio>
 
   <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
+
+  <div class="cover-gb" id="coverGb">
+    <button class="cover-gb-btn" id="coverGbBtn" type="button">📝 방명록 바로 보기</button>
+  </div>
 
   <section class="panel" id="panel" aria-label="재생 조작">
     <div class="progress" id="progress" role="progressbar" aria-label="재생 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1306,6 +1357,9 @@
       <p class="gb-list-title">이전 방명록 (<span id="gbListCount">0</span>)</p>
       <button class="gb-list-refresh" id="gbListRefresh" type="button">↻ 새로고침</button>
     </div>
+    <div class="gb-search">
+      <input class="gb-search-input" id="gbSearch" type="search" placeholder="별명이나 내용 검색" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="별명이나 내용 검색">
+    </div>
     <div class="gb-list" id="gbList" aria-live="polite"></div>
   </div>
 </div>
@@ -1332,6 +1386,7 @@
   var progress = document.getElementById('progress');
   var btnReplay = document.getElementById('btnReplay');
   var btnGuestbook = document.getElementById('btnGuestbook');
+  var coverGbBtn = document.getElementById('coverGbBtn');
   var toast = document.getElementById('toast');
   var gbBackdrop = document.getElementById('gbBackdrop');
   var gbClose = document.getElementById('gbClose');
@@ -1349,6 +1404,7 @@
   var gbList = document.getElementById('gbList');
   var gbListCount = document.getElementById('gbListCount');
   var gbListRefresh = document.getElementById('gbListRefresh');
+  var gbSearch = document.getElementById('gbSearch');
   var orbitG = document.getElementById('orbitStars');
   var shareBtn = document.getElementById('shareBtn');
   var shareStatus = document.getElementById('shareStatus');
@@ -2799,6 +2855,7 @@
     gbReplyOrig.hidden = false;
     gbReplyBar.classList.add('show');
     gbBackdrop.classList.add('gb-replying');
+    gbBackdrop.classList.remove('gb-searching');
     gbTitleEl.textContent = '답글을 남겨 주세요';
     gbMessageLabel.textContent = '답글 내용 (200자 이내)';
     gbMessage.placeholder = target.nickname + ' 님에게 한마디 적어 주세요';
@@ -2860,6 +2917,8 @@
     var auto = !!(opts && opts.auto);
     stage.classList.remove('gb-hint');
     gbLastFocus = document.activeElement;
+    if (gbSearch) gbSearch.value = '';
+    gbBackdrop.classList.remove('gb-searching');
     gbSetMsg('', false);
     gbNickname.classList.remove('invalid');
     gbMessage.classList.remove('invalid');
@@ -2978,6 +3037,36 @@
     return h;
   }
 
+  /* ── 별명·내용 검색: 원댓글(작성자·내용)과 그 대댓글(작성자·내용)을 모두 살펴 걸러 낸다 ── */
+  function gbSearchQuery(){
+    return gbSearch ? gbSearch.value.replace(/\s+/g, ' ').trim().toLowerCase() : '';
+  }
+  function gbHitText(s, q){
+    return String(s === null || s === undefined ? '' : s).toLowerCase().indexOf(q) !== -1;
+  }
+  function gbFilterItems(items, q){
+    var out = [];
+    for (var i = 0; i < items.length; i++){
+      var it = items[i] || {};
+      var replies = Array.isArray(it.replies) ? it.replies : [];
+      if (gbHitText(it.nickname, q) || gbHitText(it.message, q)){
+        // 원댓글이 일치하면 대댓글까지 한 묶음으로 그대로 보여 준다
+        out.push(it);
+        continue;
+      }
+      // 원댓글은 일치하지 않아도, 대댓글 중 일치하는 것이 있으면 그 대댓글만 달아 보여 준다
+      var hit = [];
+      for (var k = 0; k < replies.length; k++){
+        var r = replies[k] || {};
+        if (gbHitText(r.nickname, q) || gbHitText(r.message, q)) hit.push(r);
+      }
+      if (hit.length){
+        out.push({ id: it.id, nickname: it.nickname, message: it.message, stamp: it.stamp, role: it.role, replies: hit });
+      }
+    }
+    return out;
+  }
+
   function gbRenderList(){
     if (gbListState === 'loading' && !gbListItems.length){
       gbListCount.textContent = '…';
@@ -3005,8 +3094,14 @@
       return;
     }
     gbListCount.textContent = String(gbListTotal || gbListItems.length);
+    var q = gbSearchQuery();
+    var items = q ? gbFilterItems(gbListItems, q) : gbListItems;
+    if (!items.length){
+      gbList.innerHTML = '<p class="gb-list-note">일치하는 방명록이 없습니다</p>';
+      return;
+    }
     var html = '';
-    for (var i = 0; i < gbListItems.length; i++) html += gbItemHtml(gbListItems[i]);
+    for (var i = 0; i < items.length; i++) html += gbItemHtml(items[i]);
     gbList.innerHTML = html;
   }
 
@@ -3085,6 +3180,18 @@
   }
 
   btnGuestbook.addEventListener('click', openGuestbook);
+  if (coverGbBtn) coverGbBtn.addEventListener('click', function(){ openGuestbook(); });
+  if (gbSearch){
+    gbSearch.addEventListener('input', function(){
+      gbRenderList();
+      gbList.scrollTop = 0;
+    });
+    gbSearch.addEventListener('focus', function(){ gbBackdrop.classList.add('gb-searching'); });
+    gbSearch.addEventListener('blur', function(){ gbBackdrop.classList.remove('gb-searching'); });
+    gbSearch.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); try { gbSearch.blur(); } catch (err){} }
+    });
+  }
   gbClose.addEventListener('click', closeGuestbook);
   gbBackdrop.addEventListener('click', function(e){ if (e.target === gbBackdrop) closeGuestbook(); });
   gbNickname.addEventListener('input', function(){
