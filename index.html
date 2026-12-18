@@ -346,7 +346,7 @@
   'use strict';
 
   /* ── 음성 크기 fallback용 사전 계산 RMS 엔벨로프 (25fps, 0~9) ── */
-  var ENV = "00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000100000000003999999999999975687877887854445753003332000013210000000200000499700006218985676532100000000000031000089620899600053877750003056777500000005620024464443598832567630004630000244311000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+  var ENV = "00000899999999999985687877787865345664002322000002200000000100000299800106307995677642100000000000012000069740799700043777761002046777600000003730005365443488841567630002640000144310000000000000000";
   var ENV_FPS = 25;
   var PAGE_URL = 'https://imaimd1308-cell.github.io/new-year-2027/';
 
@@ -550,17 +550,35 @@
   }
 
   function playFrom(t){
+    // 진행 바를 즉시 0%로 되돌린다
+    fill.style.width = '0%';
+    lastPct = -1;
+    progress.setAttribute('aria-valuenow', '0');
+
+    try { audio.pause(); } catch (e){}
+
+    // ended 상태에서 일부 모바일/인앱 브라우저(삼성 인터넷·크롬·카톡)가
+    // currentTime = 0; play()를 무시하는 문제 방지
+    if (audio.ended){
+      try { audio.load(); } catch (e){}
+    }
     try {
       audio.currentTime = t;
-      var p = audio.play();
-      if (p && p.catch){
-        p.catch(function(err){
-          console.warn('audio play rejected', err);
-          showToast('소리를 재생하지 못했습니다. 다시 눌러 주세요.');
-        });
-      }
+    } catch (err){
+      console.warn('audio seek error', err);
+    }
+
+    var p = null;
+    try {
+      p = audio.play();
     } catch (err){
       console.warn('audio play error', err);
+    }
+    if (p && p.catch){
+      p.catch(function(err){
+        console.warn('audio play rejected', err);
+        showToast('소리를 재생하지 못했습니다. 다시 눌러 주세요.');
+      });
     }
     silentFrames = 0;
     loudFrames = 0;
@@ -600,6 +618,9 @@
 
   btnReplay.addEventListener('click', function(){
     if (!started) return;
+    if (actx && actx.state !== 'running'){
+      try { actx.resume(); } catch (e){}
+    }
     stage.classList.remove('ended');
     var r = btnReplay.getBoundingClientRect();
     spawn(r.left + r.width / 2, r.top + r.height / 2, 26, { power: 0.7 });
