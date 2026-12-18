@@ -102,9 +102,13 @@
     position:absolute;inset:0;z-index:4;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:clamp(8px,1.8dvh,16px);
+    /* 첫 화면 묶음(황금 양·2027 복상자·안내 문구)을 위로 올려, 안내 문구 밑줄이 배경 집 지붕·굴뚝에 닿지 않게 한다 */
+    padding-bottom:clamp(28px,7.8dvh,64px);
     transform-origin:50% 68%;
     transition:opacity .24s ease, transform .24s ease;
   }
+  /* 카톡 공유 모드(?share=1)는 하단 공유 바가 자리를 차지해 묶음이 이미 올라가 있으므로 위로 올리는 여백을 두지 않는다 */
+  .share-mode .intro{padding-bottom:0}
   .started .intro{opacity:0;transform:scale(.72) translateY(10%);pointer-events:none}
 
   /* ── 황금 양 ── */
