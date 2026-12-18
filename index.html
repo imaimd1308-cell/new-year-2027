@@ -1152,6 +1152,9 @@
     </div>
   </main>
 
+  <!-- 복상자 오프닝 폭죽·환호 효과음(클릭 0ms부터 재생: 0.43s 상자 충전, 0.95s 펑, 2.04s 끝) -->
+  <audio id="celebrationAudio" src="assets/celebration.mp3" preload="auto" playsinline aria-hidden="true"></audio>
+
   <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
 
   <section class="panel" id="panel" aria-label="재생 조작">
@@ -1205,6 +1208,7 @@
   var hero = document.getElementById('hero');
   var giftBtn = document.getElementById('giftBtn');
   var video = document.getElementById('greetingVideo');
+  var celebrationAudio = document.getElementById('celebrationAudio');
   var photoMotion = document.getElementById('photoMotion');
   var frame = document.getElementById('frame');
   var fill = document.getElementById('progressFill');
@@ -2331,6 +2335,32 @@
     resetMotion();
   }
 
+  /* 복상자 오프닝 효과음: 클릭 핸들러 안에서 동기적으로 play()를 호출해
+     모바일에서도 차단되지 않게 한다. 파일 앞 0.43초는 상자가 부풀어 오르는 소리,
+     0.95초에 '펑' 터지고 1.02초쯤 환호성이 올라 2.04초에 끝난다(영상 목소리 시작 전). */
+  function playCelebration(){
+    if (!celebrationAudio) return;
+    try { celebrationAudio.pause(); } catch (e){}
+    try { celebrationAudio.currentTime = 0; } catch (e){}
+    try { celebrationAudio.volume = 1; } catch (e){}
+    var cp = null;
+    try {
+      cp = celebrationAudio.play();
+    } catch (err){
+      console.warn('celebration play error', err);
+    }
+    if (cp && cp.catch){
+      cp.catch(function(err){ console.warn('celebration play rejected', err); });
+    }
+  }
+
+  /* 다시 듣기 등에서 남아 있는 효과음을 즉시 정리(겹침 방지) */
+  function stopCelebration(){
+    if (!celebrationAudio) return;
+    try { celebrationAudio.pause(); } catch (e){}
+    try { celebrationAudio.currentTime = 0; } catch (e){}
+  }
+
   /* 오프닝 완료: started 단계로 전환하고 영상을 재생한다 */
   function finishOpening(){
     if (!isOpening) return;
@@ -2368,6 +2398,7 @@
     isOpening = true;
 
     // 클릭 핸들러 안에서 동기적으로 재생 권한을 열어 둔다
+    playCelebration();   // 뚜껑이 열리는 0.95초에 폭죽·환호가 터지도록 미리 재생 시작
     unlockVideoForOpening();
 
     stage.classList.add('opening');
@@ -2405,6 +2436,7 @@
 
   btnReplay.addEventListener('click', function(){
     if (!started || isOpening) return;
+    stopCelebration();   // 다시 듣기는 효과음 없이 영상만 깔끔하게 재생
     stage.classList.remove('ended');
     stage.classList.remove('gb-hint');
     var r = btnReplay.getBoundingClientRect();
