@@ -811,10 +811,7 @@
   .gb-reply-orig.empty{color:#9eaad0}
   .gb-reply-cancel{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(212,175,55,.7);background:rgba(5,10,30,.6);color:var(--cream);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
   .gb-reply-cancel:active{transform:scale(.95)}
-  .gb-host{display:inline-flex;align-items:center;margin-right:5px;padding:1px 6px 1px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:#3a2a05;
-    background:linear-gradient(180deg,#ffeeb4,#f5d061 55%,#d4af37);box-shadow:0 0 8px rgba(245,208,97,.4);vertical-align:1px}
-  .gb-host[hidden]{display:none}
-  .gb-eyebrow .gb-host{margin:0 0 0 6px;vertical-align:1px}
+  .gb-item-nick.is-host,.gb-reply-nick.is-host{color:#fde68a}
   .gb-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.28)}
   .gb-list-title{margin:0;font-size:13.5px;font-weight:800;color:var(--gold-pale);letter-spacing:.02em}
   .gb-list-refresh{appearance:none;border:1px solid rgba(212,175,55,.5);background:rgba(245,208,97,.08);color:var(--gold-pale);border-radius:999px;height:30px;padding:0 10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -1288,7 +1285,7 @@
       </div>
       <button class="gb-reply-cancel" id="gbReplyCancel" type="button">취소</button>
     </div>
-    <p class="gb-eyebrow">2027 새해 방명록<span class="gb-host" id="gbHostBadge" hidden>강사</span></p>
+    <p class="gb-eyebrow">2027 새해 방명록</p>
     <h2 class="gb-title" id="gbTitle">새해 인사를 남겨 주세요</h2>
     <div id="gbForm">
       <div class="gb-nick" id="gbNick">
@@ -1347,7 +1344,6 @@
   var gbReplyText = document.getElementById('gbReplyText');
   var gbReplyOrig = document.getElementById('gbReplyOrig');
   var gbReplyCancel = document.getElementById('gbReplyCancel');
-  var gbHostBadge = document.getElementById('gbHostBadge');
   var gbTitleEl = document.getElementById('gbTitle');
   var gbMessageLabel = document.getElementById('gbMessageLabel');
   var gbList = document.getElementById('gbList');
@@ -2870,12 +2866,9 @@
     clearGbReply();
     var focusEl = gbNickname;
     if (shareMode || adminMode){
-      // 카톡 공유 모드(?share=1)·강사 모드(?admin=1): 만식 님(강사) 모드 — 별명 기본값 + 강사 배지, role은 host로 전송
-      gbHostBadge.hidden = false;
+      // 카톡 공유 모드(?share=1)·강사 모드(?admin=1): 만식 님 모드 — 별명 기본값, role은 host로 전송
       if (!gbNickname.value.trim()) gbNickname.value = GB_HOST_DEFAULT;
       if (gbNickname.value.trim() === GB_HOST_DEFAULT) focusEl = gbMessage;
-    } else {
-      gbHostBadge.hidden = true;
     }
     gbUpdateCount();
     gbBackdrop.classList.add('open');
@@ -2953,10 +2946,10 @@
 
   function gbItemHtml(it){
     var replies = Array.isArray(it.replies) ? it.replies : [];
-    var host = it.role === 'host';
+    var host = it.role === 'host' || it.nickname === GB_HOST_DEFAULT;
     var h = '<article class="gb-item" data-id="' + gbEsc(it.id) + '">';
-    h += '<div class="gb-item-top"><div class="gb-item-nick">' +
-         (host ? '<span class="gb-host">강사</span>' : '') + gbEsc(it.nickname) +
+    h += '<div class="gb-item-top"><div class="gb-item-nick' + (host ? ' is-host' : '') + '">' +
+         gbEsc(it.nickname) +
          '</div><div class="gb-item-time">' + gbEsc(gbFmtTime(it.stamp)) + '</div></div>';
     if (it.message){
       h += '<div class="gb-item-msg">' + gbEsc(it.message) + '</div>';
@@ -2971,10 +2964,10 @@
       h += '<div class="gb-replies">';
       for (var i = 0; i < replies.length; i++){
         var r = replies[i] || {};
-        var rhost = r.role === 'host';
+        var rhost = r.role === 'host' || r.nickname === GB_HOST_DEFAULT;
         h += '<div class="gb-reply">' +
              '<div class="gb-reply-top"><span class="gb-reply-to">@' + gbEsc(r.replyTo || it.nickname) + '</span>' +
-             '<span class="gb-reply-nick">' + (rhost ? '<span class="gb-host">강사</span>' : '') + gbEsc(r.nickname) + '</span>' +
+             '<span class="gb-reply-nick' + (rhost ? ' is-host' : '') + '">' + gbEsc(r.nickname) + '</span>' +
              '<span class="gb-reply-time">' + gbEsc(gbFmtTime(r.stamp)) + '</span></div>' +
              '<div class="gb-reply-msg">' + gbEsc(r.message) + '</div>' +
              '</div>';
