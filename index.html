@@ -857,9 +857,9 @@
       <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 남기기</button>
     </div>
   </section>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="gb-backdrop" id="gbBackdrop" aria-hidden="true">
   <div class="gb-dialog" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
@@ -2247,7 +2247,10 @@
   btnGuestbook.addEventListener('click', openGuestbook);
   gbClose.addEventListener('click', closeGuestbook);
   gbBackdrop.addEventListener('click', function(e){ if (e.target === gbBackdrop) closeGuestbook(); });
-  gbNickname.addEventListener('input', gbUpdateCount);
+  gbNickname.addEventListener('input', function(){
+    gbUpdateCount();
+    if (gbMsg.textContent) gbSetMsg('', false);
+  });
   gbNickname.addEventListener('keydown', function(e){
     if (e.key === 'Enter'){ e.preventDefault(); try { gbMessage.focus(); } catch (err){} }
   });
