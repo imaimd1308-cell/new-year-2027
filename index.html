@@ -617,6 +617,32 @@
     background:rgba(245,208,97,.09);
     box-shadow:inset 0 0 14px rgba(245,208,97,.08);
   }
+  /* 영상이 끝난 뒤에만: 방명록 버튼 강조 펄스 + 버튼 오른쪽 아래 모서리를 쿡쿡 누르는 손가락 */
+  .btn-guestbook-wrap{position:relative;flex:1 1 0;display:flex}
+  .btn-guestbook-wrap .btn-guestbook{flex:1 1 auto;width:100%}
+  .stage.gb-hint .btn-guestbook{animation:guestbookPulse 1.8s ease-in-out infinite}
+  @keyframes guestbookPulse{
+    0%,100%{border-color:rgba(212,175,55,.85);box-shadow:inset 0 0 14px rgba(245,208,97,.08), 0 0 0 0 rgba(245,208,97,.42), 0 0 10px rgba(245,208,97,.12)}
+    50%{border-color:#fff3c4;box-shadow:inset 0 0 20px rgba(245,208,97,.34), 0 0 0 7px rgba(245,208,97,0), 0 0 26px rgba(245,208,97,.62)}
+  }
+  .tap-finger{
+    position:absolute;right:-8px;bottom:-9px;z-index:6;
+    display:block;font-size:25px;line-height:1;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform-origin:28% 18%;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
+    will-change:transform,opacity;
+  }
+  .stage.gb-hint .tap-finger{visibility:visible;animation:tapCook 2.4s ease-in-out infinite}
+  @keyframes tapCook{
+    0%,8%{opacity:0;transform:translateY(6px) rotate(-10deg) scale(1)}
+    16%{opacity:1;transform:translateY(4px) rotate(-10deg) scale(1)}
+    24%{opacity:1;transform:translateY(-4px) rotate(-6deg) scale(.86)}
+    32%{opacity:1;transform:translateY(3px) rotate(-10deg) scale(1)}
+    42%{opacity:1;transform:translateY(-4px) rotate(-6deg) scale(.86)}
+    52%{opacity:1;transform:translateY(3px) rotate(-10deg) scale(1)}
+    62%,100%{opacity:0;transform:translateY(7px) rotate(-10deg) scale(1)}
+  }
 
   /* 하단 황금색 안내 문구: 패널(진행 바·버튼) 바로 위에 늘 보이도록 흐름 배치 */
   .greeting-note{
@@ -777,6 +803,8 @@
     .started .portrait-wrap{animation:none;opacity:1;transform:none}
     .started .intro{transition:none}
     .gb-backdrop,.gb-dialog{transition:none}
+    .stage.gb-hint .btn-guestbook{animation:none;border-color:#fff3c4;box-shadow:inset 0 0 18px rgba(245,208,97,.28), 0 0 18px rgba(245,208,97,.45)}
+    .stage.gb-hint .tap-finger{animation:none;opacity:1;transform:translateY(0) rotate(-10deg)}
   }
 </style>
 </head>
@@ -1093,7 +1121,10 @@
     </div>
     <div class="buttons">
       <button class="btn btn-replay" id="btnReplay" type="button">다시 듣기</button>
-      <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 남기기</button>
+      <div class="btn-guestbook-wrap">
+        <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 남기기</button>
+        <span class="tap-finger" aria-hidden="true">👆</span>
+      </div>
     </div>
   </section>
 </div>
@@ -2317,6 +2348,7 @@
 
   video.addEventListener('ended', function(){
     stage.classList.add('ended');
+    stage.classList.add('gb-hint');
     cur = 0;
     resetMotion();
     frame.style.setProperty('--lvl', '0');
@@ -2325,11 +2357,12 @@
     progress.setAttribute('aria-valuenow', '100');
     if (started) scheduleFinale();
   });
-  video.addEventListener('play', function(){ stage.classList.remove('ended'); });
+  video.addEventListener('play', function(){ stage.classList.remove('ended'); stage.classList.remove('gb-hint'); });
 
   btnReplay.addEventListener('click', function(){
     if (!started || isOpening) return;
     stage.classList.remove('ended');
+    stage.classList.remove('gb-hint');
     var r = btnReplay.getBoundingClientRect();
     var rcx = r.left + r.width / 2, rcy = r.top + r.height / 2;
     burstFrom(rcx, rcy, 36, 0.6);
@@ -2503,6 +2536,7 @@
   gbBackdrop.addEventListener('focusin', function(){ setTimeout(syncGbViewport, 80); });
 
   function openGuestbook(){
+    stage.classList.remove('gb-hint');
     gbLastFocus = document.activeElement;
     gbSetMsg('', false);
     gbNickname.classList.remove('invalid');
