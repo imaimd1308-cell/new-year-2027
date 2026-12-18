@@ -70,10 +70,10 @@
   }
 
   /* ── 상단 배지 ── */
-  .top{flex:0 0 auto;display:flex;justify-content:center}
+  .top{flex:0 0 auto;display:flex;justify-content:center;margin-top:clamp(8px,2.2dvh,20px)}
   .badge{
-    font-size:clamp(10px,2.9vw,12px);font-weight:600;
-    letter-spacing:.18em;padding:8px 15px 8px 18px;
+    font-size:clamp(13px,3.6vw,15px);font-weight:700;
+    letter-spacing:.14em;padding:9px 16px 9px 19px;
     color:var(--gold-pale);
     border:1px solid rgba(212,175,55,.72);
     border-radius:999px;
@@ -436,38 +436,117 @@
   }
   .ended .btn-replay{animation:replayPulse 1.3s ease-in-out infinite}
   @keyframes replayPulse{0%,100%{box-shadow:0 6px 18px rgba(212,175,55,.38), 0 0 0 0 rgba(245,208,97,.55)}50%{box-shadow:0 6px 18px rgba(212,175,55,.5), 0 0 0 8px rgba(245,208,97,0)}}
-  .btn-copy{
+  .btn-guestbook{
     border:1.5px solid rgba(212,175,55,.85);color:var(--gold-pale);
     background:rgba(245,208,97,.09);
     box-shadow:inset 0 0 14px rgba(245,208,97,.08);
   }
 
+  /* 하단 황금색 안내 문구: 패널(진행 바·버튼) 바로 위에 늘 보이도록 흐름 배치 */
   .greeting-note{
-    position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
-    margin:0;z-index:5;pointer-events:none;
+    flex:0 0 auto;width:100%;margin:0 0 clamp(6px,1.2dvh,10px);
+    z-index:5;pointer-events:none;
     font-size:clamp(13px,3.6vw,15px);font-weight:700;letter-spacing:.03em;line-height:1.35;
     color:#f5c542;text-align:center;
     text-shadow:0 1px 4px rgba(8,12,28,.85), 0 0 12px rgba(8,12,28,.55);
     opacity:1;visibility:visible;
-    transition:opacity .3s ease, visibility 0s linear 0s;
-  }
-  .started .greeting-note{
-    opacity:0;visibility:hidden;
-    transition:opacity .3s ease, visibility 0s linear .3s;
   }
 
   .toast{
-    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);
     transform:translate(-50%, 10px);
     padding:10px 18px;border-radius:999px;white-space:nowrap;
     font-size:14px;font-weight:600;color:var(--gold-pale);
     background:rgba(16,28,64,.94);
     border:1px solid rgba(212,175,55,.75);
     box-shadow:0 8px 24px rgba(0,0,0,.5), 0 0 18px rgba(245,208,97,.2);
-    opacity:0;pointer-events:none;z-index:40;
+    opacity:0;pointer-events:none;z-index:80;
     transition:opacity .25s ease, transform .25s ease;
   }
   .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  /* ── 방명록 모달 (밤하늘·골드) ── */
+  .gb-backdrop{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;overflow-y:auto;
+    background:radial-gradient(120% 80% at 50% 0%, rgba(30,52,120,.5), rgba(4,8,25,.86));
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .25s ease, visibility 0s linear .25s;
+  }
+  .gb-backdrop.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease, visibility 0s linear 0s}
+  .gb-dialog{
+    position:relative;width:min(100%, 380px);
+    padding:24px 22px 22px;border-radius:22px;
+    background:linear-gradient(180deg, #16255a 0%, #0c1538 55%, #080e26 100%);
+    border:1px solid rgba(212,175,55,.78);
+    box-shadow:0 22px 60px rgba(0,0,0,.62), 0 0 34px rgba(245,208,97,.18), inset 0 1px 0 rgba(255,233,168,.18);
+    color:var(--cream);
+    transform:translateY(14px) scale(.97);
+    transition:transform .28s cubic-bezier(.2,.9,.3,1.1);
+  }
+  .gb-backdrop.open .gb-dialog{transform:none}
+  .gb-dialog::before{
+    content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255,233,168,.55) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 88% 12%, rgba(255,233,168,.45) 0 1.4px, transparent 2.4px),
+      radial-gradient(circle at 76% 6%, rgba(255,255,255,.4) 0 1px, transparent 2px),
+      radial-gradient(circle at 22% 22%, rgba(255,255,255,.3) 0 1px, transparent 2px);
+  }
+  .gb-close{
+    position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(212,175,55,.5);background:rgba(245,208,97,.08);
+    color:var(--gold-pale);font-size:16px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;z-index:1;
+  }
+  .gb-close:active{transform:scale(.94)}
+  .gb-eyebrow{
+    margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.2em;color:#d9bd6e;
+  }
+  .gb-title{
+    margin:0 0 18px;font-size:20px;font-weight:800;letter-spacing:.01em;
+    color:var(--gold-pale);text-shadow:0 0 14px rgba(245,208,97,.35);
+  }
+  .gb-label{
+    display:block;margin:0 0 7px;font-size:13.5px;font-weight:700;line-height:1.4;
+    color:var(--cream);letter-spacing:.01em;
+  }
+  .gb-field{position:relative;margin-bottom:16px}
+  .gb-input{
+    width:100%;height:48px;padding:0 62px 0 14px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.5);
+    background:rgba(5,10,30,.72);color:#fff8e2;
+    font-family:inherit;font-size:16px;font-weight:600;
+    outline:none;-webkit-appearance:none;appearance:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .gb-input::placeholder{color:#7f8bb0;font-weight:400;font-size:13.5px}
+  .gb-input:focus{border-color:#f5d061;box-shadow:0 0 0 3px rgba(245,208,97,.18), 0 0 16px rgba(245,208,97,.2)}
+  .gb-input.invalid{border-color:#ff7a7a;box-shadow:0 0 0 3px rgba(255,122,122,.16)}
+  .gb-count{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font-size:12.5px;font-weight:700;color:#c9b46d;letter-spacing:.02em;pointer-events:none;
+  }
+  .gb-count.full{color:#ffb36b}
+  .gb-textarea{
+    width:100%;min-height:84px;padding:12px 14px;border-radius:12px;resize:none;
+    border:1px solid rgba(212,175,55,.35);
+    background:rgba(5,10,30,.72);color:#fff8e2;
+    font-family:inherit;font-size:15px;line-height:1.5;
+    outline:none;
+  }
+  .gb-textarea::placeholder{color:#7f8bb0}
+  .gb-textarea:focus{border-color:#f5d061;box-shadow:0 0 0 3px rgba(245,208,97,.18)}
+  .gb-msg{margin:10px 0 0;min-height:18px;font-size:13px;font-weight:600;color:#ff9d8a;text-align:center}
+  .gb-msg.ok{color:#ffe08a}
+  .gb-submit{
+    display:flex;width:100%;margin-top:12px;border:0;
+    background:linear-gradient(180deg,#ffeeb4 0%, #f5d061 45%, #d4af37 100%);
+    color:#1c1608;box-shadow:0 8px 22px rgba(212,175,55,.38), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .gb-submit[disabled]{opacity:.6;cursor:default}
 
   @media (max-height:600px){
     .hint-main{font-size:15px}
@@ -485,7 +564,7 @@
     .sheep,.sheep-shadow,.sheep-body,.sheep-head,.sheep-ear-l,.sheep-ear-r,.sheep-bell,.sheep-eyes,.spark,.photo::after,.portrait-sparks i{animation:none}
     .started .portrait-wrap{animation:none;opacity:1;transform:none}
     .started .intro{transition:none}
-    .greeting-note,.started .greeting-note{transition:none}
+    .gb-backdrop,.gb-dialog{transition:none}
   }
 </style>
 </head>
@@ -767,26 +846,47 @@
     </div>
   </main>
 
+  <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
+
   <section class="panel" id="panel" aria-label="재생 조작">
     <div class="progress" id="progress" role="progressbar" aria-label="재생 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="progress-fill" id="progressFill"></div>
     </div>
     <div class="buttons">
       <button class="btn btn-replay" id="btnReplay" type="button">다시 듣기</button>
-      <button class="btn btn-copy" id="btnCopy" type="button">링크 복사</button>
+      <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 남기기</button>
     </div>
   </section>
 
-  <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="gb-backdrop" id="gbBackdrop" aria-hidden="true">
+  <div class="gb-dialog" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
+    <button class="gb-close" id="gbClose" type="button" aria-label="닫기">✕</button>
+    <p class="gb-eyebrow">2027 새해 방명록</p>
+    <h2 class="gb-title" id="gbTitle">새해 인사를 남겨 주세요</h2>
+    <label class="gb-label" for="gbNickname">나는 누구일까요? (별명 또는 한 줄 소개 · 15자 이내)</label>
+    <div class="gb-field">
+      <input class="gb-input" id="gbNickname" type="text" maxlength="15" required autocomplete="off" enterkeyhint="next"
+        placeholder="예: 수요일반 단발머리, 커피 빚진 후배">
+      <span class="gb-count" id="gbCount" aria-live="polite">0/15</span>
+    </div>
+    <label class="gb-label" for="gbMessage">새해 덕담 한마디 (선택)</label>
+    <textarea class="gb-textarea" id="gbMessage" rows="3" maxlength="200" placeholder="새해 덕담을 한마디 적어 주세요 (선택)"></textarea>
+    <p class="gb-msg" id="gbMsg" role="status" aria-live="polite"></p>
+    <button class="btn gb-submit" id="gbSubmit" type="button">남기기</button>
+  </div>
 </div>
 
 <script>
 (function(){
   'use strict';
 
-  var PAGE_URL = 'https://imaimd1308-cell.github.io/new-year-2027/';
+  // 3) 방명록 웹앱(Google Apps Script) 주소
+  //    배포 후 받은 웹 앱 URL(끝이 /exec)을 아래 따옴표 안에 넣으면 방명록이 시트에 기록됩니다.
+  //    비어 있는 동안에는 '방명록 시트 연결 준비 중입니다' 안내만 표시됩니다.
+  var GUESTBOOK_URL = "";
   var TAU = Math.PI * 2;
 
   var stage = document.getElementById('stage');
@@ -798,8 +898,15 @@
   var fill = document.getElementById('progressFill');
   var progress = document.getElementById('progress');
   var btnReplay = document.getElementById('btnReplay');
-  var btnCopy = document.getElementById('btnCopy');
+  var btnGuestbook = document.getElementById('btnGuestbook');
   var toast = document.getElementById('toast');
+  var gbBackdrop = document.getElementById('gbBackdrop');
+  var gbClose = document.getElementById('gbClose');
+  var gbNickname = document.getElementById('gbNickname');
+  var gbCount = document.getElementById('gbCount');
+  var gbMessage = document.getElementById('gbMessage');
+  var gbMsg = document.getElementById('gbMsg');
+  var gbSubmit = document.getElementById('gbSubmit');
   var orbitG = document.getElementById('orbitStars');
 
   var started = false;
@@ -2025,7 +2132,8 @@
     cam.ty = clamp(((cy / H) - 0.5) * 2, -1, 1) * 12;
   }
   function onPointerDownWorld(e){
-    if (e.target && e.target.closest && e.target.closest('button, a, input')) return;
+    if (gbBackdrop.classList.contains('open')) return;
+    if (e.target && e.target.closest && e.target.closest('button, a, input, textarea')) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (reduceMotion) return;
     onPointerMove(e);
@@ -2038,44 +2146,116 @@
   }, {passive: true});
   window.addEventListener('pointercancel', function(){ cam.tx = 0; cam.ty = 0; }, {passive: true});
 
-  /* ── 링크 복사 ── */
+  /* ── 토스트 · 방명록 모달 ── */
   function showToast(msg){
     toast.textContent = msg;
     toast.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
   }
-  function legacyCopy(text){
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      ta.style.top = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
-    } catch (e){ return false; }
+
+  var gbLastFocus = null;
+  var gbSending = false;
+  var GB_MAX = 15;
+
+  function gbUpdateCount(){
+    var len = gbNickname.value.length;
+    gbCount.textContent = len + '/' + GB_MAX;
+    gbCount.classList.toggle('full', len >= GB_MAX);
+    if (len > 0) gbNickname.classList.remove('invalid');
   }
-  function copyLink(){
-    var url = PAGE_URL;
-    var done = function(){ showToast('링크가 복사되었습니다'); };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(done).catch(function(){
-        if (legacyCopy(url)) done();
-        else showToast('주소창의 링크를 복사해 주세요');
-      });
-    } else {
-      if (legacyCopy(url)) done();
-      else showToast('주소창의 링크를 복사해 주세요');
+
+  function gbSetMsg(text, ok){
+    gbMsg.textContent = text || '';
+    gbMsg.classList.toggle('ok', !!ok);
+  }
+
+  function openGuestbook(){
+    gbLastFocus = document.activeElement;
+    gbSetMsg('', false);
+    gbNickname.classList.remove('invalid');
+    gbUpdateCount();
+    gbBackdrop.classList.add('open');
+    gbBackdrop.setAttribute('aria-hidden', 'false');
+    try { gbNickname.focus(); } catch (e){}
+    setTimeout(function(){
+      if (gbBackdrop.classList.contains('open')){ try { gbNickname.focus(); } catch (e){} }
+    }, 260);
+  }
+
+  function closeGuestbook(){
+    if (gbSending) return;
+    gbBackdrop.classList.remove('open');
+    gbBackdrop.setAttribute('aria-hidden', 'true');
+    if (gbLastFocus && gbLastFocus.focus){ try { gbLastFocus.focus(); } catch (e){} }
+  }
+
+  function submitGuestbook(){
+    if (gbSending) return;
+    var nickname = gbNickname.value.replace(/\s+/g, ' ').trim();
+    var message = gbMessage.value.replace(/[ \t]+/g, ' ').trim();
+
+    if (!nickname){
+      gbNickname.classList.add('invalid');
+      gbSetMsg('별명 또는 한 줄 소개를 적어 주세요.', false);
+      try { gbNickname.focus(); } catch (e){}
+      return;
     }
+    if (nickname.length > GB_MAX) nickname = nickname.slice(0, GB_MAX);
+    if (message.length > 200) message = message.slice(0, 200);
+
+    // 아직 웹앱 주소가 비어 있을 때: 기록하지 않고 연결 준비 중임을 알림
+    if (!GUESTBOOK_URL){
+      gbSetMsg('방명록 시트 연결 준비 중입니다', true);
+      showToast('방명록 시트 연결 준비 중입니다');
+      return;
+    }
+
+    gbSending = true;
+    gbSubmit.disabled = true;
+    gbSubmit.textContent = '남기는 중…';
+    gbSetMsg('', false);
+
+    fetch(GUESTBOOK_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({ nickname: nickname, message: message }),
+      redirect: 'follow'
+    }).then(function(res){
+      return res.json();
+    }).then(function(data){
+      gbSending = false;
+      gbSubmit.disabled = false;
+      gbSubmit.textContent = '남기기';
+      if (!data || data.ok !== true) throw new Error((data && data.message) || 'failed');
+      gbNickname.value = '';
+      gbMessage.value = '';
+      gbUpdateCount();
+      gbSetMsg('', false);
+      gbBackdrop.classList.remove('open');
+      gbBackdrop.setAttribute('aria-hidden', 'true');
+      showToast('방명록에 기록되었습니다!');
+    }).catch(function(){
+      gbSending = false;
+      gbSubmit.disabled = false;
+      gbSubmit.textContent = '남기기';
+      gbSetMsg('방명록을 남기지 못했습니다. 잠시 후 다시 시도해 주세요.', false);
+      showToast('방명록을 남기지 못했습니다');
+    });
   }
-  btnCopy.addEventListener('click', copyLink);
+
+  btnGuestbook.addEventListener('click', openGuestbook);
+  gbClose.addEventListener('click', closeGuestbook);
+  gbBackdrop.addEventListener('click', function(e){ if (e.target === gbBackdrop) closeGuestbook(); });
+  gbNickname.addEventListener('input', gbUpdateCount);
+  gbNickname.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); try { gbMessage.focus(); } catch (err){} }
+  });
+  gbSubmit.addEventListener('click', submitGuestbook);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && gbBackdrop.classList.contains('open')) closeGuestbook();
+  });
+  gbUpdateCount();
 
   /* ════════════════════════════════════════════════
      메인 루프 (배경 + 불꽃 + 음성 UI)
