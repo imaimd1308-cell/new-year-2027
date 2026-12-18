@@ -202,11 +202,20 @@
     transform:translateZ(0);
     box-shadow:inset 0 0 24px rgba(3,7,18,.55);
   }
+  /* 입 모양 3단계 스냅 전환 + 미세 생동감 모션 wrapper */
+  .photo-motion{
+    position:absolute;inset:-4px;
+    transform:translate3d(0,0,0) scale(1) rotate(0deg);
+    transform-origin:50% 62%;
+    will-change:transform;
+  }
   .photo img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
     pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+    opacity:0;will-change:opacity;
   }
-  .suit-open{opacity:0;will-change:opacity}
+  /* 상태별로 1장만 선명하게(반투명 블렌딩 없음) */
+  .photo img.suit-on{opacity:1}
 
   /* ── 하단 패널 ── */
   .panel{
@@ -311,8 +320,11 @@
         <div class="frame-glow" aria-hidden="true"></div>
         <div class="ring">
           <div class="photo">
-            <img class="suit-closed" src="assets/suit-closed.jpg" alt="정장을 입고 새해 인사를 전하는 임만식 강사" width="800" height="1029" draggable="false" decoding="sync">
-            <img class="suit-open" id="suitOpen" src="assets/suit-open.jpg" alt="" aria-hidden="true" width="800" height="1029" draggable="false" decoding="sync">
+            <div class="photo-motion" id="photoMotion">
+              <img class="suit-shut suit-on" id="suitShut" src="assets/suit-shut.jpg" alt="정장을 입고 새해 인사를 전하는 임만식 강사" width="800" height="1029" draggable="false" decoding="sync">
+              <img class="suit-closed" id="suitClosed" src="assets/suit-closed.jpg" alt="" aria-hidden="true" width="800" height="1029" draggable="false" decoding="sync">
+              <img class="suit-open" id="suitOpen" src="assets/suit-open.jpg" alt="" aria-hidden="true" width="800" height="1029" draggable="false" decoding="sync">
+            </div>
           </div>
         </div>
       </div>
@@ -353,7 +365,11 @@
   var stage = document.getElementById('stage');
   var openBtn = document.getElementById('openBtn');
   var audio = document.getElementById('greeting');
+  var suitShut = document.getElementById('suitShut');
+  var suitClosed = document.getElementById('suitClosed');
   var suitOpen = document.getElementById('suitOpen');
+  var suitImgs = [suitShut, suitClosed, suitOpen];
+  var photoMotion = document.getElementById('photoMotion');
   var frame = document.getElementById('frame');
   var fill = document.getElementById('progressFill');
   var progress = document.getElementById('progress');
@@ -372,6 +388,15 @@
   var cur = 0;
   var lastPct = -1;
   var toastTimer = null;
+
+  /* ── 입 모양 3단계 상태 ── */
+  var MOUTH_HOLD_MS = 80;      // 상태 변경 후 최소 유지 시간(75~95ms)
+  var TH_UP_MID = 0.14;        // 0 → 1 상향
+  var TH_UP_OPEN = 0.52;       // → 2 상향
+  var TH_DN_MID = 0.47;        // 2 → 1 하향 (0.52 - 0.05)
+  var TH_DN_SHUT = 0.09;       // 1 → 0 하향 (0.14 - 0.05)
+  var mouthState = 0;          // 0: shut, 1: mid(closed), 2: open
+  var lastMouthChange = -1e9;
 
   /* ── 파티클 ── */
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -492,6 +517,40 @@
     return Math.sqrt(sum / n);
   }
 
+  /* ── 입 모양 상태 적용 ── */
+  function applyMouth(s){
+    if (s === mouthState) return;
+    mouthState = s;
+    for (var i = 0; i < 3; i++){
+      suitImgs[i].classList.toggle('suit-on', i === s);
+    }
+    lastMouthChange = performance.now();
+  }
+  function resetMouth(){
+    mouthState = -1;
+    applyMouth(0);
+    lastMouthChange = -1e9;
+  }
+  function stateFor(level, curState){
+    if (curState <= 0){
+      if (level >= TH_UP_OPEN) return 2;
+      if (level >= TH_UP_MID) return 1;
+      return 0;
+    }
+    if (curState === 1){
+      if (level >= TH_UP_OPEN) return 2;
+      if (level < TH_DN_SHUT) return 0;
+      return 1;
+    }
+    // curState === 2
+    if (level < TH_DN_SHUT) return 0;
+    if (level < TH_DN_MID) return 1;
+    return 2;
+  }
+  function resetMotion(){
+    photoMotion.style.transform = 'translate3d(0,0,0) scale(1) rotate(0deg)';
+  }
+
   /* ── 메인 루프 ── */
   function loop(){
     rafId = requestAnimationFrame(loop);
@@ -507,8 +566,8 @@
       if (pct !== lastPct){ lastPct = pct; progress.setAttribute('aria-valuenow', String(pct)); }
     }
 
-    // 입 벌림 목표값
-    var target = 0;
+    // 순간 음량 레벨 (0~1)
+    var level = 0;
     var playing = !audio.paused && !audio.ended;
     if (playing){
       if (analyser && timeData){
@@ -520,7 +579,7 @@
           } else {
             loudFrames = 0;
           }
-          if (useFallback) target = envLevel(audio.currentTime);
+          if (useFallback) level = envLevel(audio.currentTime);
         }
         if (!useFallback){
           if (rms < 0.004){
@@ -528,25 +587,48 @@
             if (silentFrames > 15 && audio.currentTime > 0.4){
               useFallback = true;
               loudFrames = 0;
-              target = envLevel(audio.currentTime);
+              level = envLevel(audio.currentTime);
             }
           } else {
             silentFrames = 0;
             var lv = (rms - 0.022) / (0.15 - 0.022);
             lv = lv < 0 ? 0 : (lv > 1 ? 1 : lv);
-            target = Math.pow(lv, 0.7);
+            level = Math.pow(lv, 0.7);
           }
         }
       } else {
-        target = envLevel(audio.currentTime);
+        level = envLevel(audio.currentTime);
       }
     }
 
-    var k = target > cur ? 0.55 : 0.30;
-    cur += (target - cur) * k;
+    // 3단계 입 모양: 히스테리시스 + 최소 유지 시간
+    var now = performance.now();
+    if (playing){
+      if (now - lastMouthChange >= MOUTH_HOLD_MS){
+        applyMouth(stateFor(level, mouthState));
+      }
+    } else if (mouthState !== 0){
+      mouthState = -1;
+      applyMouth(0);
+      lastMouthChange = -1e9;
+    }
+
+    // 부드러운 레벨 (테두리 글로우·미세 모션용)
+    var k = level > cur ? 0.55 : 0.30;
+    cur += (level - cur) * k;
     if (cur < 0.004) cur = 0;
-    suitOpen.style.opacity = cur.toFixed(3);
     frame.style.setProperty('--lvl', cur.toFixed(3));
+
+    // 미세 생동감 모션: 음량에 맞춘 아주 약한 끄덕임·호흡
+    if (cur > 0){
+      var t = now * 0.001;
+      var ty = 1.5 * cur * Math.sin(t * 6.8);
+      var sc = 1 + 0.014 * cur * (0.8 + 0.2 * Math.sin(t * 2.2));
+      var rot = 0.4 * cur * Math.sin(t * 1.1);
+      photoMotion.style.transform = 'translate3d(0,' + ty.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ') rotate(' + rot.toFixed(3) + 'deg)';
+    } else if (photoMotion.style.transform) {
+      resetMotion();
+    }
   }
 
   function playFrom(t){
@@ -583,6 +665,9 @@
     silentFrames = 0;
     loudFrames = 0;
     useFallback = !analyser;
+    cur = 0;
+    resetMouth();
+    resetMotion();
   }
 
   /* ── 시작 ── */
@@ -610,7 +695,8 @@
   audio.addEventListener('ended', function(){
     stage.classList.add('ended');
     cur = 0;
-    suitOpen.style.opacity = '0';
+    resetMouth();
+    resetMotion();
     frame.style.setProperty('--lvl', '0');
     fill.style.width = '100%';
   });
