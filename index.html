@@ -462,7 +462,7 @@
     margin:0;font-size:clamp(17px,4.8vw,21px);font-weight:700;
     color:var(--gold-pale);letter-spacing:.02em;
     text-shadow:0 0 14px rgba(245,208,97,.42);
-    text-align:center;line-height:1.35;word-break:keep-all;max-width:13em;padding:0 4px;
+    text-align:center;line-height:1.35;word-break:keep-all;max-width:100%;padding:0 4px;
     animation:blink 2.2s ease-in-out infinite;
   }
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.62}}
@@ -585,16 +585,11 @@
   }
 
   /* ── 하단 패널 ── */
+  /* 첫 화면부터 영상이 끝난 뒤까지 하단 같은 자리에 늘 표시된다 */
   .panel{
     flex:0 0 auto;width:100%;z-index:4;
     display:flex;flex-direction:column;gap:clamp(10px,2dvh,14px);
     padding-top:clamp(8px,1.8dvh,14px);
-    opacity:0;transform:translateY(14px);visibility:hidden;
-    transition:opacity .45s ease .2s, transform .45s ease .2s, visibility 0s linear .2s;
-  }
-  .started .panel{
-    opacity:1;transform:none;visibility:visible;
-    transition:opacity .45s ease .38s, transform .45s ease .38s, visibility 0s linear 0s;
   }
   .progress{
     width:100%;height:8px;border-radius:99px;overflow:hidden;position:relative;
@@ -606,7 +601,7 @@
     background:linear-gradient(90deg,#c99a2a 0%, #f5d061 55%, #ffeeb4 100%);
     box-shadow:0 0 12px rgba(245,208,97,.65);
   }
-  .buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .btn{
     flex:1 1 0;min-width:0;height:48px;border-radius:14px;
     font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
@@ -615,19 +610,30 @@
     -webkit-user-select:none;user-select:none;
   }
   .btn:active{transform:scale(.97)}
-  .btn-replay{
-    border:0;color:#1c1608;
-    background:linear-gradient(180deg,#ffeeb4 0%, #f5d061 45%, #d4af37 100%);
-    box-shadow:0 6px 18px rgba(212,175,55,.38), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .ended .btn-replay{animation:replayPulse 1.3s ease-in-out infinite}
-  @keyframes replayPulse{0%,100%{box-shadow:0 6px 18px rgba(212,175,55,.38), 0 0 0 0 rgba(245,208,97,.55)}50%{box-shadow:0 6px 18px rgba(212,175,55,.5), 0 0 0 8px rgba(245,208,97,0)}}
   .btn-guestbook{
-    position:relative;overflow:visible;padding-right:42px;
+    position:relative;overflow:visible;width:100%;padding:0 42px;
     border:1.5px solid rgba(212,175,55,.85);color:var(--gold-pale);
     background:rgba(245,208,97,.09);
     box-shadow:inset 0 0 14px rgba(245,208,97,.08);
   }
+  /* 영상 액자 오른쪽 위 모서리의 작은 다시 보기 아이콘(영상이 시작된 뒤에만 보인다) */
+  .frame-replay{
+    position:absolute;top:10px;right:10px;z-index:6;
+    width:34px;height:34px;padding:0;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit;font-size:19px;font-weight:700;line-height:1;color:#ffe9a8;
+    background:rgba(8,13,32,.58);
+    border:1px solid rgba(245,208,97,.72);
+    box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 0 10px rgba(245,208,97,.1);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    cursor:pointer;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .3s ease .25s, transform .12s ease, background .2s ease, border-color .2s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .started .frame-replay{opacity:1;visibility:visible;pointer-events:auto}
+  .frame-replay:active{transform:scale(.9);background:rgba(245,208,97,.2);border-color:#ffeeb4}
+  .frame-replay:focus-visible{outline:2px solid var(--gold-pale);outline-offset:2px}
   /* 영상이 끝난 뒤에만: 방명록 버튼 강조 펄스 + 버튼 오른쪽 아래 모서리를 쿡쿡 누르는 손가락 */
   .stage.gb-hint .btn-guestbook{animation:guestbookPulse 1.8s ease-in-out infinite}
   @keyframes guestbookPulse{
@@ -664,27 +670,6 @@
   }
   .started .greeting-note{animation:noteIn .5s ease both}
 
-  /* 첫 화면 전용: 영상 오프닝 없이 방명록으로 바로 들어가는 버튼.
-     초기 화면(.stage:not(.started))에만 보이고, 오프닝이 시작되면 사라진 뒤 시작 뒤에는 자리를 차지하지 않는다. */
-  .cover-gb{
-    flex:0 0 auto;width:100%;display:flex;justify-content:center;z-index:5;
-    margin:0 0 clamp(4px,1dvh,8px);
-  }
-  .cover-gb-btn{
-    height:36px;padding:0 16px;border-radius:999px;
-    border:1px solid rgba(212,175,55,.55);
-    background:rgba(8,14,38,.32);
-    color:#f1e4bd;font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.02em;
-    display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
-    text-shadow:0 1px 3px rgba(8,12,28,.8);
-    box-shadow:inset 0 0 10px rgba(245,208,97,.06);
-    transition:transform .12s ease, border-color .2s ease, background .2s ease;
-    -webkit-user-select:none;user-select:none;
-  }
-  .cover-gb-btn:active{transform:scale(.96);background:rgba(245,208,97,.12)}
-  .cover-gb-btn:focus-visible{outline:2px solid var(--gold-pale);outline-offset:3px}
-  .stage.opening .cover-gb{opacity:0;pointer-events:none;transition:opacity .15s ease}
-  .stage.started .cover-gb{display:none}
   @keyframes noteIn{
     0%{opacity:.5;transform:scale(.95)}
     55%{opacity:1;transform:scale(1.045)}
@@ -712,7 +697,8 @@
     transform:translateX(-50%);width:min(calc(100vw - 24px), 496px);
     z-index:55;
   }
-  .share-mode .stage{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+  /* 하단 고정 카톡 공유 바의 실제 높이(--share-h)만큼 아래 여백을 비워 방명록 버튼이 겹치지 않게 한다 */
+  .share-mode .stage{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--share-h, 54px) + 28px)}
   .share-btn{
     width:100%;height:54px;border:0;border-radius:16px;
     font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
@@ -960,7 +946,7 @@
     .tap-finger{font-size:29px;right:4px;bottom:6px}
   }
   @media (max-width:339px){
-    .btn-guestbook{padding-right:30px}
+    .btn-guestbook{padding:0 30px}
     .tap-finger{font-size:26px;right:-5px;bottom:7px}
   }
   @media (max-height:680px){
@@ -1275,7 +1261,7 @@
       </button>
       </div>
 
-      <p class="hint-main">복상자를 누르면 시디놀의 영상 인사가 나옵니다</p>
+      <p class="hint-main">복상자를 누르면<br>시디놀의 영상 인사가 나옵니다</p>
     </div>
 
     <div class="beam" aria-hidden="true"></div>
@@ -1294,6 +1280,7 @@
             </div>
           </div>
         </div>
+        <button class="frame-replay" id="btnReplay" type="button" title="다시 보기" aria-label="영상 다시 보기">↻</button>
       </div>
     </div>
   </main>
@@ -1304,17 +1291,12 @@
 
   <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
 
-  <div class="cover-gb" id="coverGb">
-    <button class="cover-gb-btn" id="coverGbBtn" type="button">📝 방명록 바로 보기</button>
-  </div>
-
   <section class="panel" id="panel" aria-label="재생 조작">
     <div class="progress" id="progress" role="progressbar" aria-label="재생 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="progress-fill" id="progressFill"></div>
     </div>
     <div class="buttons">
-      <button class="btn btn-replay" id="btnReplay" type="button">다시 듣기</button>
-      <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 남기기<span class="tap-finger" aria-hidden="true">👆</span></button>
+      <button class="btn btn-guestbook" id="btnGuestbook" type="button">방명록 보기 · 남기기<span class="tap-finger" aria-hidden="true">👆</span></button>
     </div>
   </section>
 </div>
@@ -1386,7 +1368,6 @@
   var progress = document.getElementById('progress');
   var btnReplay = document.getElementById('btnReplay');
   var btnGuestbook = document.getElementById('btnGuestbook');
-  var coverGbBtn = document.getElementById('coverGbBtn');
   var toast = document.getElementById('toast');
   var gbBackdrop = document.getElementById('gbBackdrop');
   var gbClose = document.getElementById('gbClose');
@@ -1408,6 +1389,7 @@
   var orbitG = document.getElementById('orbitStars');
   var shareBtn = document.getElementById('shareBtn');
   var shareStatus = document.getElementById('shareStatus');
+  var shareBarEl = document.getElementById('shareBar');
 
   var started = false;
   var rafId = null;
@@ -2748,6 +2730,13 @@
 
   function shareSetStatus(text){
     if (shareStatus) shareStatus.textContent = text || '';
+    syncShareSpace();
+  }
+  /* 카톡 공유 바(안내 문구 포함)의 실제 높이를 재어 하단 여백에 반영한다 */
+  function syncShareSpace(){
+    if (!shareMode || !shareBarEl) return;
+    var h = shareBarEl.offsetHeight || 54;
+    document.documentElement.style.setProperty('--share-h', h + 'px');
   }
   function kakaoSdk(){
     // SDK 2.7.x는 Kakao.init() 전에는 Kakao.Share 모듈을 만들어 두지 않는다.
@@ -3180,7 +3169,6 @@
   }
 
   btnGuestbook.addEventListener('click', openGuestbook);
-  if (coverGbBtn) coverGbBtn.addEventListener('click', function(){ openGuestbook(); });
   if (gbSearch){
     gbSearch.addEventListener('input', function(){
       gbRenderList();
@@ -3272,6 +3260,11 @@
   if (shareMode){
     if (!kakaoOk) shareSetStatus(SHARE_ERR_LOAD);
     if (shareBtn) shareBtn.addEventListener('click', shareToKakao);
+    syncShareSpace();
+    window.addEventListener('resize', syncShareSpace);
+    if (shareBarEl && window.ResizeObserver){
+      try { new ResizeObserver(syncShareSpace).observe(shareBarEl); } catch (e){}
+    }
   }
 
   buildOrbit();
