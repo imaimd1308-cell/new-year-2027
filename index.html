@@ -2126,6 +2126,7 @@
 
   function sparklePop(x, y){
     var strong = Math.random() < 0.3;
+    document.body.dataset.sparkle = String((parseInt(document.body.dataset.sparkle || '0', 10) || 0) + 1);
     addStarBits(x, y, strong ? 14 : 9, {
       spMin: 0.5, spMax: strong ? 3.6 : 2.7,
       sizeMin: 3.4, sizeMax: 8.4,
