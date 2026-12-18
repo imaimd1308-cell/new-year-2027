@@ -625,7 +625,7 @@
     50%{border-color:#fff3c4;box-shadow:inset 0 0 20px rgba(245,208,97,.34), 0 0 0 7px rgba(245,208,97,0), 0 0 26px rgba(245,208,97,.62)}
   }
   .tap-finger{
-    position:absolute;right:6px;bottom:8px;z-index:6;
+    position:absolute;right:6px;bottom:2px;z-index:6;
     display:block;font-size:33px;line-height:1;
     opacity:0;visibility:hidden;pointer-events:none;
     transform-origin:28% 18%;
@@ -634,13 +634,13 @@
   }
   .stage.gb-hint .tap-finger{visibility:visible;animation:tapCook 2.4s ease-in-out infinite}
   @keyframes tapCook{
-    0%,8%{opacity:0;transform:translateY(6px) rotate(-10deg) scale(1)}
-    16%{opacity:1;transform:translateY(4px) rotate(-10deg) scale(1)}
-    24%{opacity:1;transform:translateY(-4px) rotate(-6deg) scale(.86)}
-    32%{opacity:1;transform:translateY(3px) rotate(-10deg) scale(1)}
-    42%{opacity:1;transform:translateY(-4px) rotate(-6deg) scale(.86)}
-    52%{opacity:1;transform:translateY(3px) rotate(-10deg) scale(1)}
-    62%,100%{opacity:0;transform:translateY(7px) rotate(-10deg) scale(1)}
+    0%,8%{opacity:0;transform:translateY(1px) rotate(-10deg) scale(1)}
+    16%{opacity:1;transform:translateY(1px) rotate(-10deg) scale(1)}
+    24%{opacity:1;transform:translateY(-2px) rotate(-7deg) scale(.91)}
+    32%{opacity:1;transform:translateY(1px) rotate(-10deg) scale(1)}
+    42%{opacity:1;transform:translateY(-2px) rotate(-7deg) scale(.91)}
+    52%{opacity:1;transform:translateY(1px) rotate(-10deg) scale(1)}
+    62%,100%{opacity:0;transform:translateY(1px) rotate(-10deg) scale(1)}
   }
 
   /* 하단 황금색 안내 문구: 패널(진행 바·버튼) 바로 위에 늘 보이도록 흐름 배치 */
@@ -779,11 +779,11 @@
   }
   /* 좁은 휴대폰에서도 손가락과 글자가 겹치지 않고 버튼 안에 들어오도록 조정 */
   @media (max-width:379px){
-    .tap-finger{font-size:29px;right:4px;bottom:12px}
+    .tap-finger{font-size:29px;right:4px;bottom:6px}
   }
   @media (max-width:339px){
     .btn-guestbook{padding-right:30px}
-    .tap-finger{font-size:26px;right:-5px;bottom:12px}
+    .tap-finger{font-size:26px;right:-5px;bottom:7px}
   }
   @media (max-height:680px){
     .sheep{width:clamp(118px, min(44vw, 22dvh), 200px)}
