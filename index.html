@@ -273,150 +273,87 @@
   .started .gift-spill{animation:spill .5s ease-out forwards}
   @keyframes spill{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 
-  /* ════ 복상자 오프닝 연출(약 2.0초): 황금 양이 내려와 리본을 풀고 뚜껑이 펑! ════ */
-  /* ① 0.00~0.45s: 양이 깡충 뛰어올랐다가 복상자 리본 매듭 앞으로 내려온다 */
-  .stage.opening .mascot{z-index:3;will-change:transform;animation:mascotOpen 2s ease-in-out both}
-  @keyframes mascotOpen{
+  /* ════ 복상자 오프닝 연출(약 1.0초): 상자가 힘을 모으고 뚜껑이 펑! → 양은 깜짝 폴짝 ════ */
+  /* ① 0.00~0.45s: 복상자가 살짝 부풀며 들썩들썩 힘을 모으고, 위쪽 황금 양도 설레며 통통 뛴다 */
+  .stage.opening .gift{animation:giftCharge 1s cubic-bezier(.3,0,.42,1) both}
+  @keyframes giftCharge{
     0%{transform:translateY(0) rotate(0deg) scale(1,1)}
-    3%{transform:translateY(4px) rotate(0deg) scale(1.04,.94)}
-    7%{transform:translateY(-34px) rotate(-8deg) scale(.96,1.06)}
-    15%{transform:translateY(calc(var(--drop,20px) - 4px)) rotate(7deg) scale(1.03,.96)}
-    20%{transform:translateY(calc(var(--drop,20px) + 6px)) rotate(3deg) scale(1.08,.9)}
-    22.5%{transform:translateY(var(--drop,20px)) rotate(0deg) scale(1,1)}
-    25%{transform:translateY(calc(var(--drop,20px) - 4px)) translateX(-18px) rotate(-10deg)}
-    30%{transform:translateY(calc(var(--drop,20px) + 2px)) translateX(18px) rotate(8deg)}
-    35%{transform:translateY(calc(var(--drop,20px) - 4px)) translateX(-18px) rotate(-10deg)}
-    40%{transform:translateY(calc(var(--drop,20px) + 2px)) translateX(18px) rotate(8deg)}
-    45%{transform:translateY(calc(var(--drop,20px) - 3px)) translateX(-14px) rotate(-8deg)}
-    47.5%{transform:translateY(var(--drop,20px)) translateX(8px) rotate(-3deg)}
-    52%{transform:translateY(calc(var(--drop,20px) + 4px)) translateX(0) rotate(0deg) scale(1.06,.92)}
-    57.5%{transform:translateY(calc(var(--drop,20px) - 8px)) rotate(3deg) scale(.98,1.03)}
-    62%{transform:translateY(calc(var(--drop,20px) + 3px)) rotate(-2deg) scale(1.04,.95)}
-    65%{transform:translateY(calc(var(--drop,20px) + 3px)) rotate(-3deg) scale(1.05,.94)}
-    68%{transform:translateY(calc(var(--drop,20px) - 30px)) rotate(-9deg) scale(.96,1.06)}
-    73%{transform:translateY(var(--drop,20px)) rotate(5deg) scale(1.07,.92)}
-    78%{transform:translateY(calc(var(--drop,20px) - 24px)) rotate(-5deg) scale(.98,1.03)}
-    83%{transform:translateY(var(--drop,20px)) rotate(3deg) scale(1.05,.95)}
-    88%{transform:translateY(calc(var(--drop,20px) - 15px)) rotate(-3deg) scale(1,1.02)}
-    93%{transform:translateY(var(--drop,20px)) rotate(1deg) scale(1.02,.98)}
-    100%{transform:translateY(calc(var(--drop,20px) - 8px)) rotate(0deg) scale(1,1)}
+    10%{transform:translateY(2px) rotate(-1.4deg) scale(1.05,.95)}
+    21%{transform:translateY(-6px) rotate(1.6deg) scale(.97,1.05)}
+    32%{transform:translateY(2px) rotate(-2deg) scale(1.08,.93)}
+    41%{transform:translateY(-3px) rotate(1.4deg) scale(.96,1.06)}
+    45%{transform:translateY(2px) rotate(-1.6deg) scale(1.12,.9)}
+    53%{transform:translateY(-2px) rotate(0deg) scale(1.16,1.1)}
+    64%{transform:translateY(0) rotate(0deg) scale(1.03,.97)}
+    100%{transform:translateY(0) rotate(0deg) scale(1,1)}
   }
-  .stage.opening .sheep{animation:sheepOpen 2s ease-in-out both}
-  @keyframes sheepOpen{
-    0%,5%{transform:scale(1,1) rotate(0deg)}
-    8%{transform:scale(.94,1.06)}
-    13%{transform:scale(1.03,.97)}
-    18%{transform:scale(1.08,.9) rotate(3deg)}
-    22.5%,24%{transform:scale(1,1) rotate(0deg)}
-    27%{transform:scale(1,1) rotate(-6deg)}
-    32%{transform:scale(1,1) rotate(6deg)}
-    37%{transform:scale(1,1) rotate(-6deg)}
-    42%{transform:scale(1,1) rotate(6deg)}
-    46%{transform:scale(1,1) rotate(-5deg)}
-    50%{transform:scale(1.06,.94) rotate(0deg)}
-    56%{transform:scale(.97,1.04) rotate(2deg)}
-    62%{transform:scale(1.06,.93) rotate(-3deg)}
-    68%{transform:scale(.94,1.07) rotate(-5deg)}
-    73%{transform:scale(1.07,.92) rotate(4deg)}
-    78%{transform:scale(.96,1.05) rotate(-3deg)}
-    83%{transform:scale(1.05,.95) rotate(3deg)}
-    88%{transform:scale(.98,1.03) rotate(-2deg)}
-    93%{transform:scale(1.03,.97) rotate(0deg)}
-    100%{transform:scale(1,1) rotate(0deg)}
-  }
-  .stage.opening .gift{animation:none}
   .stage.opening .hint-main{animation:none;opacity:0;transition:opacity .15s ease}
-  .stage.opening .gift-halo{animation:haloOpen 2s ease-in both}
+  .stage.opening .gift-halo{animation:haloOpen 1s ease-in both}
   @keyframes haloOpen{
     0%{opacity:.7;transform:translate(-50%,-50%) scale(.94)}
-    50%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
-    62%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
-    68%{opacity:1;transform:translate(-50%,-50%) scale(1.34)}
+    40%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+    51%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+    62%{opacity:1;transform:translate(-50%,-50%) scale(1.36)}
     100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}
   }
-  /* ② 0.45~0.95s: 양이 리본을 좌우로 톡톡 당기면 매듭과 끈이 풀려 양쪽으로 휙 날아간다 */
-  .stage.opening .gift-bow{animation:bowTug .5s ease-in-out .45s both}
-  @keyframes bowTug{
+  .stage.opening .mascot{z-index:3;will-change:transform,opacity;animation:mascotOpen 1s ease-in-out both}
+  @keyframes mascotOpen{
+    0%{transform:translateY(0) rotate(0deg) scale(1,1);opacity:1}
+    6%{transform:translateY(3px) rotate(0deg) scale(1.05,.94);opacity:1}
+    14%{transform:translateY(-16px) rotate(-3deg) scale(.97,1.04);opacity:1}
+    22%{transform:translateY(2px) rotate(0deg) scale(1.05,.95);opacity:1}
+    30%{transform:translateY(-14px) rotate(3deg) scale(.98,1.03);opacity:1}
+    38%{transform:translateY(2px) rotate(0deg) scale(1.04,.96);opacity:1}
+    44%{transform:translateY(0) rotate(0deg) scale(1,1);opacity:1}
+    /* 0.45s 뚜껑이 펑! — 깜짝 놀라 움츠렸다가 위로 폴짝 솟구치며 스르르 사라진다 */
+    50%{transform:translateY(4px) rotate(0deg) scale(1.08,.9);opacity:1}
+    68%{transform:translateY(-44px) rotate(0deg) scale(1.06);opacity:1}
+    89%{transform:translateY(-52px) rotate(0deg) scale(1.06);opacity:0}
+    100%{transform:translateY(-52px) rotate(0deg) scale(1.06);opacity:0}
+  }
+  .stage.opening .sheep{animation:sheepOpen 1s ease-in-out both}
+  @keyframes sheepOpen{
     0%,100%{transform:scale(1,1) rotate(0deg)}
-    12%{transform:scale(1.14,.88) rotate(-8deg)}
-    32%{transform:scale(.94,1.1) rotate(7deg)}
-    52%{transform:scale(1.12,.9) rotate(-7deg)}
-    72%{transform:scale(.95,1.08) rotate(6deg)}
-    90%{transform:scale(1.08,.93) rotate(-4deg)}
+    6%{transform:scale(1.05,.94)}
+    14%{transform:scale(.97,1.05) rotate(-3deg)}
+    22%{transform:scale(1.05,.95)}
+    30%{transform:scale(.98,1.03) rotate(3deg)}
+    38%{transform:scale(1.04,.96)}
+    44%{transform:scale(1,1) rotate(0deg)}
+    50%{transform:scale(1.1,.88) rotate(0deg)}
+    68%{transform:scale(.97,1.05) rotate(0deg)}
+    100%{transform:scale(1,1) rotate(0deg)}
   }
-  .bow-loop-l,.bow-loop-r,.bow-knot,.ribbon-part{transform-box:fill-box}
-  .bow-loop-l,.bow-loop-r,.bow-knot{transform-origin:50% 50%}
-  .ribbon-part{transform-origin:50% 0%}
-  /* ③ 0.85~1.30s: 풀린 리본 매듭과 끈이 양쪽으로 휙 날아간다 */
-  .stage.opening .bow-loop-l{animation:bowFlyL .45s cubic-bezier(.2,.6,.35,1) .85s both}
-  .stage.opening .bow-loop-r{animation:bowFlyR .45s cubic-bezier(.2,.6,.35,1) .85s both}
-  .stage.opening .bow-knot{animation:bowKnotOut .3s ease-in .85s both}
-  @keyframes bowFlyL{
-    0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
-    15%{transform:translate(-8px,-6px) rotate(-18deg) scale(1.12);opacity:1}
-    55%{transform:translate(-58px,-26px) rotate(-80deg) scale(.95);opacity:1}
-    100%{transform:translate(-110px,-52px) rotate(-150deg) scale(.62);opacity:0}
-  }
-  @keyframes bowFlyR{
-    0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
-    15%{transform:translate(8px,-7px) rotate(18deg) scale(1.12);opacity:1}
-    55%{transform:translate(62px,-28px) rotate(80deg) scale(.95);opacity:1}
-    100%{transform:translate(114px,-54px) rotate(148deg) scale(.62);opacity:0}
-  }
-  @keyframes bowKnotOut{
-    0%{transform:scale(1);opacity:1}
-    35%{transform:scale(1.3,.8);opacity:1}
-    100%{transform:scale(.2) translateY(-18px) rotate(55deg);opacity:0}
-  }
-  .stage.opening .ribbon-base-l{animation:ribbonBaseL .45s cubic-bezier(.25,.55,.3,1) .85s both}
-  .stage.opening .ribbon-base-r{animation:ribbonBaseR .45s cubic-bezier(.25,.55,.3,1) .85s both}
-  .stage.opening .ribbon-lid-l{animation:ribbonLidL .45s cubic-bezier(.25,.55,.3,1) .85s both}
-  .stage.opening .ribbon-lid-r{animation:ribbonLidR .45s cubic-bezier(.25,.55,.3,1) .85s both}
-  @keyframes ribbonBaseL{
-    0%{transform:translate(0,0) rotate(0deg);opacity:1}
-    18%{transform:translate(-4px,0) rotate(5deg);opacity:1}
-    60%{transform:translate(-22px,2px) rotate(48deg);opacity:1}
-    100%{transform:translate(-36px,4px) rotate(78deg);opacity:0}
-  }
-  @keyframes ribbonBaseR{
-    0%{transform:translate(0,0) rotate(0deg);opacity:1}
-    18%{transform:translate(4px,0) rotate(-5deg);opacity:1}
-    60%{transform:translate(24px,2px) rotate(-48deg);opacity:1}
-    100%{transform:translate(38px,4px) rotate(-78deg);opacity:0}
-  }
-  @keyframes ribbonLidL{
-    0%{transform:translate(0,0) rotate(0deg);opacity:1}
-    60%{transform:translate(-10px,-6px) rotate(45deg);opacity:1}
-    100%{transform:translate(-22px,-11px) rotate(82deg);opacity:0}
-  }
-  @keyframes ribbonLidR{
-    0%{transform:translate(0,0) rotate(0deg);opacity:1}
-    60%{transform:translate(12px,-6px) rotate(-45deg);opacity:1}
-    100%{transform:translate(24px,-11px) rotate(-82deg);opacity:0}
-  }
-  /* ④ 1.30~2.00s: 끈이 풀린 상자의 뚜껑이 펑! 열리며 빛줄기가 터져 오른다 */
-  .stage.opening .gift-lid{animation:lidOpen 2s linear both}
+  /* ② 0.45~0.95s: 뚜껑이 펑! 열리며 빛줄기·불꽃이 터지고, 뚜껑은 위로 날아오른다 */
+  .stage.opening .gift-bow{animation:none}
+  .stage.opening .gift-lid{animation:lidOpen 1s linear both}
   @keyframes lidOpen{
-    0%,65%{transform:translate(0,0) rotate(0deg);opacity:1}
-    67%{transform:translate(-2px,-14px) rotate(-6deg) scale(1.04,.96);opacity:1}
-    72%{transform:translate(-4px,-42px) rotate(-16deg);opacity:1}
-    82%{transform:translate(-8px,-82px) rotate(-28deg);opacity:1}
-    93%{transform:translate(-12px,-110px) rotate(-38deg);opacity:.85}
+    0%{transform:translate(0,0) rotate(0deg);opacity:1}
+    8%{transform:translate(-1px,-3px) rotate(-1.6deg)}
+    16%{transform:translate(1px,-1px) rotate(1.2deg)}
+    25%{transform:translate(-1px,-4px) rotate(-1.8deg)}
+    34%{transform:translate(1px,-1px) rotate(1.3deg)}
+    43%{transform:translate(0,-5px) rotate(-2deg);opacity:1}
+    45%{transform:translate(0,-3px) rotate(-2deg);opacity:1}
+    49%{transform:translate(-2px,-16px) rotate(-6deg) scale(1.04,.96);opacity:1}
+    58%{transform:translate(-5px,-46px) rotate(-17deg);opacity:1}
+    72%{transform:translate(-8px,-84px) rotate(-28deg);opacity:1}
+    88%{transform:translate(-12px,-110px) rotate(-38deg);opacity:.85}
     100%{transform:translate(-14px,-126px) rotate(-42deg);opacity:0}
   }
-  .stage.opening .gift-rays .ray{animation:rayBurst .55s ease-out 1.32s both}
+  .stage.opening .gift-rays .ray{animation:rayBurst .55s ease-out .45s both}
   @keyframes rayBurst{
     0%{opacity:0;transform:scaleY(.15)}
     30%{opacity:1;transform:scaleY(1)}
     100%{opacity:0;transform:scaleY(1.4)}
   }
-  .stage.opening .gift-leak{animation:leakBurst .5s ease-out 1.30s both}
+  .stage.opening .gift-leak{animation:leakBurst .5s ease-out .45s both}
   @keyframes leakBurst{
     0%{opacity:.25;transform:scale(1,.7)}
     25%{opacity:1;transform:scale(1.1,1.5)}
     100%{opacity:0;transform:scale(1.2,1.9)}
   }
-  .stage.opening .gift-spill{animation:spill .65s ease-out 1.32s both}
+  .stage.opening .gift-spill{animation:spill .65s ease-out .45s both}
 
   .hint-main{
     margin:0;font-size:clamp(17px,4.8vw,21px);font-weight:700;
@@ -731,21 +668,15 @@
     .gift,.gift-halo,.gift-halo::before,.gift-lid,.gift-bow,.gift-leak,.gift-rays .ray,.hint-main,.mascot::before,
     .sheep,.sheep-shadow,.sheep-body,.sheep-head,.sheep-ear-l,.sheep-ear-r,.sheep-bell,.sheep-eyes,.spark,.photo::after,.portrait-sparks i{animation:none}
     /* 복상자 오프닝 연출은 '애니메이션 줄이기' 설정에서도 생략하지 않는다 */
-    .stage.opening .mascot{animation:mascotOpen 2s ease-in-out both}
-    .stage.opening .sheep{animation:sheepOpen 2s ease-in-out both}
-    .stage.opening .gift-halo{animation:haloOpen 2s ease-in both}
-    .stage.opening .gift-bow{animation:bowTug .5s ease-in-out .45s both}
-    .stage.opening .bow-loop-l{animation:bowFlyL .45s cubic-bezier(.2,.6,.35,1) .85s both}
-    .stage.opening .bow-loop-r{animation:bowFlyR .45s cubic-bezier(.2,.6,.35,1) .85s both}
-    .stage.opening .bow-knot{animation:bowKnotOut .3s ease-in .85s both}
-    .stage.opening .ribbon-base-l{animation:ribbonBaseL .45s cubic-bezier(.25,.55,.3,1) .85s both}
-    .stage.opening .ribbon-base-r{animation:ribbonBaseR .45s cubic-bezier(.25,.55,.3,1) .85s both}
-    .stage.opening .ribbon-lid-l{animation:ribbonLidL .45s cubic-bezier(.25,.55,.3,1) .85s both}
-    .stage.opening .ribbon-lid-r{animation:ribbonLidR .45s cubic-bezier(.25,.55,.3,1) .85s both}
-    .stage.opening .gift-lid{animation:lidOpen 2s linear both}
-    .stage.opening .gift-rays .ray{animation:rayBurst .55s ease-out 1.32s both}
-    .stage.opening .gift-leak{animation:leakBurst .5s ease-out 1.30s both}
-    .stage.opening .gift-spill{animation:spill .65s ease-out 1.32s both}
+    .stage.opening .gift{animation:giftCharge 1s cubic-bezier(.3,0,.42,1) both}
+    .stage.opening .gift-halo{animation:haloOpen 1s ease-in both}
+    .stage.opening .mascot{animation:mascotOpen 1s ease-in-out both}
+    .stage.opening .sheep{animation:sheepOpen 1s ease-in-out both}
+    .stage.opening .gift-bow{animation:none}
+    .stage.opening .gift-lid{animation:lidOpen 1s linear both}
+    .stage.opening .gift-rays .ray{animation:rayBurst .55s ease-out .45s both}
+    .stage.opening .gift-leak{animation:leakBurst .5s ease-out .45s both}
+    .stage.opening .gift-spill{animation:spill .65s ease-out .45s both}
     .started .portrait-wrap{animation:none;opacity:1;transform:none}
     .started .intro{transition:none}
     .gb-backdrop,.gb-dialog{transition:none}
@@ -2173,10 +2104,10 @@
     resetMotion();
   }
 
-  /* ── 시작: 복상자 오프닝 연출(약 2.0초) 후 started 단계로 전환해 영상 재생 ── */
-  var OPENING_MS = 2000;   // 오프닝 전체 길이(ms)
-  var LID_POP_MS = 1350;   // 뚜껑이 펑! 열리는 시점(ms)
-  var PLAY_DELAY_MS = 120; // started 전환 뒤 포스터를 잠깐 보여 주고 재생 시작(ms)
+  /* ── 시작: 복상자 오프닝 연출(약 1.0초) 후 started 단계로 전환해 영상 재생 ── */
+  var OPENING_MS = 1000;   // 오프닝 전체 길이(ms)
+  var LID_POP_MS = 450;    // 뚜껑이 펑! 열리는 시점(ms) — 양이 깜짝 놀라 폴짝
+  var PLAY_DELAY_MS = 100; // started 전환 뒤 포스터를 잠깐 보여 주고 재생 시작(ms)
   var isOpening = false;
   var openingTimers = [];
   var openPos = { x: 0, y: 0 };
@@ -2256,16 +2187,9 @@
     // 클릭 핸들러 안에서 동기적으로 재생 권한을 열어 둔다
     unlockVideoForOpening();
 
-    // 황금 양이 복상자 리본 매듭까지 내려오는 거리
-    var mascotEl = document.querySelector('.mascot');
-    var mr = mascotEl.getBoundingClientRect();
-    var knotY = gr.top + gr.height * (50 / 176);
-    var drop = Math.max(16, knotY - mr.bottom + gr.height * 0.08);
-    stage.style.setProperty('--drop', drop.toFixed(1) + 'px');
-
     stage.classList.add('opening');
 
-    // 1.35초: 뚜껑이 펑! — 별 소용돌이·별가루·금빛 불꽃 분수·섬광·폭죽
+    // 0.45초: 뚜껑이 펑! — 별 소용돌이·별가루·금빛 불꽃 분수·섬광·폭죽 (동시에 양이 깜짝 폴짝)
     openingTimers.push(setTimeout(function(){
       punchStage();
       spawnVortex(bx, by);
@@ -2277,7 +2201,7 @@
       launchShell(W * 0.76, H * 0.12, 3, bx, by - 10);
     }, LID_POP_MS));
 
-    // 2.0초: 상자에서 영상 액자가 뿅! 올라오며 영상 재생
+    // 1.0초: 상자에서 영상 액자가 뿅! 올라오며 영상 재생
     openingTimers.push(setTimeout(finishOpening, OPENING_MS));
   }
 
