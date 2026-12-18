@@ -280,7 +280,6 @@
     animation:blink 2.2s ease-in-out infinite;
   }
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.62}}
-  .hint-sub{margin:0;font-size:clamp(12.5px,3.5vw,14.5px);color:var(--muted);letter-spacing:.01em;text-align:center}
 
   /* ── 복상자에서 솟는 금빛 빛줄기·섬광 ── */
   .beam{
@@ -443,11 +442,18 @@
     box-shadow:inset 0 0 14px rgba(245,208,97,.08);
   }
 
-  .signature{
-    flex:0 0 auto;margin:clamp(8px,1.6dvh,12px) 0 0;z-index:4;
-    font-size:clamp(11px,3vw,12.5px);letter-spacing:.08em;
-    color:#cdb670;text-align:center;
-    text-shadow:0 0 10px rgba(245,208,97,.2);
+  .greeting-note{
+    position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+    margin:0;z-index:5;pointer-events:none;
+    font-size:clamp(13px,3.6vw,15px);font-weight:700;letter-spacing:.03em;line-height:1.35;
+    color:#f5c542;text-align:center;
+    text-shadow:0 1px 4px rgba(8,12,28,.85), 0 0 12px rgba(8,12,28,.55);
+    opacity:1;visibility:visible;
+    transition:opacity .3s ease, visibility 0s linear 0s;
+  }
+  .started .greeting-note{
+    opacity:0;visibility:hidden;
+    transition:opacity .3s ease, visibility 0s linear .3s;
   }
 
   .toast{
@@ -465,9 +471,8 @@
 
   @media (max-height:600px){
     .hint-main{font-size:15px}
-    .hint-sub{font-size:11.5px}
+    .greeting-note{font-size:12px}
     .btn{height:42px;font-size:15px}
-    .signature{margin-top:6px}
   }
   @media (max-height:680px){
     .sheep{width:clamp(118px, min(44vw, 22dvh), 200px)}
@@ -480,6 +485,7 @@
     .sheep,.sheep-shadow,.sheep-body,.sheep-head,.sheep-ear-l,.sheep-ear-r,.sheep-bell,.sheep-eyes,.spark,.photo::after,.portrait-sparks i{animation:none}
     .started .portrait-wrap{animation:none;opacity:1;transform:none}
     .started .intro{transition:none}
+    .greeting-note,.started .greeting-note{transition:none}
   }
 </style>
 </head>
@@ -739,7 +745,6 @@
       </div>
 
       <p class="hint-main">복상자를 눌러 보세요</p>
-      <p class="hint-sub">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
     </div>
 
     <div class="beam" aria-hidden="true"></div>
@@ -772,7 +777,7 @@
     </div>
   </section>
 
-  <p class="signature">AI 에이전트 전문강사 시디놀 임만식 드림</p>
+  <p class="greeting-note">시디놀 임만식 강사의 새해 인사가 도착했습니다</p>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
