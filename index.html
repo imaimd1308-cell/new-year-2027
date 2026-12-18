@@ -2749,7 +2749,7 @@
     gbTitleEl.textContent = '새해 인사를 남겨 주세요';
     gbMessageLabel.textContent = '새해 덕담 한마디 (선택)';
     gbMessage.placeholder = '새해 덕담을 한마디 적어 주세요 (선택)';
-    if (gbSubmit && gbSubmit.textContent !== '남기는 중…') gbSubmit.textContent = '남기기';
+    if (gbSubmit && !gbSending) gbSubmit.textContent = '남기기';
   }
 
   // 가상 키패드가 올라오면 보이는 영역(visualViewport) 안에 모달을 맞춘다
