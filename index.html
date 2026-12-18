@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#070c20">
 <title>2027 새해 인사 — 시디놀 임만식 강사</title>
 <meta name="description" content="복상자를 눌러 시디놀 임만식 강사의 새해 인사를 확인해 보세요.">
+<script>
+  // 카톡 공유 모드(?share=1)에서만 공유 버튼을 보여 준다. 일반 방문 화면은 그대로 유지.
+  if (new URLSearchParams(location.search).get('share') === '1') document.documentElement.classList.add('share-mode');
+</script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -672,6 +676,34 @@
   }
   .toast.show{opacity:1;transform:translate(-50%, 0)}
 
+  /* ── 카톡 공유 모드 (?share=1): 하단 노란 카카오 버튼 ── */
+  .share-bar{display:none}
+  .share-mode .share-bar{
+    display:flex;flex-direction:column;align-items:stretch;gap:8px;
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+    transform:translateX(-50%);width:min(calc(100vw - 24px), 496px);
+    z-index:55;
+  }
+  .share-mode .stage{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+  .share-btn{
+    width:100%;height:54px;border:0;border-radius:16px;
+    font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
+    color:#191600;background:#FEE500;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 8px 22px rgba(0,0,0,.45), 0 0 18px rgba(254,229,0,.28), inset 0 1px 0 rgba(255,255,255,.45);
+    -webkit-user-select:none;user-select:none;
+    transition:transform .12s ease, filter .2s ease;
+  }
+  .share-btn:active{transform:scale(.97);filter:brightness(.96)}
+  .share-status{
+    margin:0;padding:9px 14px;border-radius:12px;
+    font-size:13.5px;font-weight:600;line-height:1.4;text-align:center;
+    color:#ffe9a8;background:rgba(16,28,64,.95);
+    border:1px solid rgba(212,175,55,.7);
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+  }
+  .share-status:empty{display:none}
+
   /* ── 방명록 모달 (밤하늘·골드) ── */
   .gb-backdrop{
     position:fixed;inset:0;z-index:60;
@@ -1135,6 +1167,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="share-bar" id="shareBar">
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+  <button class="share-btn" id="shareBtn" type="button">💬 카톡으로 새해 인사 보내기</button>
+</div>
+
 <div class="gb-backdrop" id="gbBackdrop" aria-hidden="true">
   <div class="gb-dialog" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
     <button class="gb-close" id="gbClose" type="button" aria-label="닫기">✕</button>
@@ -1153,6 +1190,7 @@
   </div>
 </div>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" onerror="window.__kakaoSdkFailed=true"></script>
 <script>
 (function(){
   'use strict';
@@ -1182,6 +1220,8 @@
   var gbMsg = document.getElementById('gbMsg');
   var gbSubmit = document.getElementById('gbSubmit');
   var orbitG = document.getElementById('orbitStars');
+  var shareBtn = document.getElementById('shareBtn');
+  var shareStatus = document.getElementById('shareStatus');
 
   var started = false;
   var rafId = null;
@@ -2483,6 +2523,57 @@
   }, {passive: true});
   window.addEventListener('pointercancel', function(){ cam.tx = 0; cam.ty = 0; }, {passive: true});
 
+  /* ── 카카오톡 공유 (?share=1) ── */
+  var KAKAO_JS_KEY = 'fc69733a584ccb30ce1853f29b4a49c8';
+  var SHARE_URL = 'https://imaimd1308-cell.github.io/new-year-2027/';
+  var SHARE_ERR_LOAD = '카카오톡 공유 기능을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  var SHARE_ERR_SEND = '카카오톡 공유를 띄우지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  var shareMode = document.documentElement.classList.contains('share-mode');
+
+  function shareSetStatus(text){
+    if (shareStatus) shareStatus.textContent = text || '';
+  }
+  function kakaoReady(){
+    return typeof window.Kakao !== 'undefined' && window.Kakao && window.Kakao.Share &&
+      typeof window.Kakao.Share.sendDefault === 'function' && typeof window.Kakao.init === 'function';
+  }
+  function kakaoInit(){
+    if (!kakaoReady()) return false;
+    try {
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return !!window.Kakao.isInitialized();
+    } catch (e){ return false; }
+  }
+  function shareToKakao(){
+    if (!kakaoInit()){
+      shareSetStatus(SHARE_ERR_LOAD);
+      return;
+    }
+    shareSetStatus('');
+    try {
+      var ret = window.Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '시디놀 임만식 강사의 새해 인사가 도착했습니다',
+          description: '2027 정미년, 복상자를 열어 인사를 확인해 보세요.',
+          imageUrl: SHARE_URL + 'og-card.png?v=3',
+          imageWidth: 1200,
+          imageHeight: 630,
+          link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+        },
+        buttons: [{
+          title: '새해 인사 열어보기',
+          link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+        }]
+      });
+      if (ret && typeof ret.catch === 'function'){
+        ret.catch(function(){ shareSetStatus(SHARE_ERR_SEND); });
+      }
+    } catch (e){
+      shareSetStatus(SHARE_ERR_SEND);
+    }
+  }
+
   /* ── 토스트 · 방명록 모달 ── */
   function showToast(msg){
     toast.textContent = msg;
@@ -2664,6 +2755,12 @@
     }
     renderFX(dt);
     if (started) updateVoice();
+  }
+
+  var kakaoOk = kakaoInit();
+  if (shareMode){
+    if (!kakaoOk) shareSetStatus(SHARE_ERR_LOAD);
+    if (shareBtn) shareBtn.addEventListener('click', shareToKakao);
   }
 
   buildOrbit();
