@@ -283,160 +283,160 @@
   .started .gift-spill{animation:spill .5s ease-out forwards}
   @keyframes spill{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 
-  /* ════ 복상자 오프닝 연출(약 1.85초) ════
-     ① 0.00~0.45s (0~24.3%): 상자 위 황금 양이 좌우로 흔들흔들(rotate ±8deg)
-     ② 0.45~0.95s (24.3~51.4%): 양이 오른쪽 옆 눈밭으로 포물선 점프 → translate(min(22vw,96px), 68px) scale(.84)
-     ③ 0.95~1.85s (51.4~100%): 뚜껑 펑! + 폭죽, 착지한 양은 앞발 박수·깡충깡충 환호 → started 전환 */
-  .stage.opening .gift{animation:giftCharge 1.85s cubic-bezier(.3,0,.42,1) both}
+  /* ════ 복상자 오프닝 연출(약 2.35초) ════
+     ① 0.00~0.45s (0~19.1%): 상자 위 황금 양이 좌우로 흔들흔들(rotate ±8deg)
+     ② 0.45~0.95s (19.1~40.5%): 양이 오른쪽 옆 눈밭으로 포물선 점프 → translate(min(22vw,96px), 68px) scale(.84)
+     ③ 0.95~2.35s (40.5~100%): 뚜껑 펑! + 연쇄 폭죽, 착지한 양은 앞발 박수·깡충깡충 환호 → started 전환 */
+  .stage.opening .gift{animation:giftCharge 2.35s cubic-bezier(.3,0,.42,1) both}
   @keyframes giftCharge{
     0%{transform:translateY(0) rotate(0deg) scale(1,1)}
-    7%{transform:translateY(2px) rotate(-1.4deg) scale(1.05,.95)}
-    15%{transform:translateY(-4px) rotate(1.6deg) scale(.97,1.05)}
-    22%{transform:translateY(2px) rotate(-2deg) scale(1.07,.93)}
-    28%{transform:translateY(0) rotate(0deg) scale(.98,1.02)}
-    34%{transform:translateY(1px) rotate(-1.4deg) scale(1.04,.96)}
-    40%{transform:translateY(-2px) rotate(1.4deg) scale(.97,1.04)}
-    46%{transform:translateY(1px) rotate(-1.6deg) scale(1.08,.92)}
-    51.4%{transform:translateY(-2px) rotate(0deg) scale(1.16,1.1)}
-    58%{transform:translateY(0) rotate(0deg) scale(1.02,.98)}
-    64%{transform:translateY(0) rotate(0deg) scale(1.02,1)}
-    72%{transform:translateY(0) rotate(0deg) scale(.99,1.01)}
+    5.5%{transform:translateY(2px) rotate(-1.4deg) scale(1.05,.95)}
+    11.8%{transform:translateY(-4px) rotate(1.6deg) scale(.97,1.05)}
+    17.3%{transform:translateY(2px) rotate(-2deg) scale(1.07,.93)}
+    22%{transform:translateY(0) rotate(0deg) scale(.98,1.02)}
+    26.8%{transform:translateY(1px) rotate(-1.4deg) scale(1.04,.96)}
+    31.5%{transform:translateY(-2px) rotate(1.4deg) scale(.97,1.04)}
+    36.2%{transform:translateY(1px) rotate(-1.6deg) scale(1.08,.92)}
+    40.5%{transform:translateY(-2px) rotate(0deg) scale(1.16,1.1)}
+    48.6%{transform:translateY(0) rotate(0deg) scale(1.02,.98)}
+    55.9%{transform:translateY(0) rotate(0deg) scale(1.02,1)}
+    65.7%{transform:translateY(0) rotate(0deg) scale(.99,1.01)}
     100%{transform:translateY(0) rotate(0deg) scale(1,1)}
   }
   .stage.opening .hint-main{animation:none;opacity:0;transition:opacity .15s ease}
-  .stage.opening .gift-halo{animation:haloOpen 1.85s ease-in both}
+  .stage.opening .gift-halo{animation:haloOpen 2.35s ease-in both}
   @keyframes haloOpen{
     0%{opacity:.7;transform:translate(-50%,-50%) scale(.94)}
-    30%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
-    50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
-    55%{opacity:1;transform:translate(-50%,-50%) scale(1.36)}
-    70%{opacity:.85;transform:translate(-50%,-50%) scale(1.66)}
+    23.6%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+    39.4%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+    44.9%{opacity:1;transform:translate(-50%,-50%) scale(1.36)}
+    63.3%{opacity:.85;transform:translate(-50%,-50%) scale(1.66)}
     100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}
   }
-  .stage.opening .mascot{z-index:3;will-change:transform;animation:mascotOpen 1.85s linear both}
+  .stage.opening .mascot{z-index:3;will-change:transform;animation:mascotOpen 2.35s linear both}
   @keyframes mascotOpen{
     /* ① 0.00~0.45s: 상자 위에서 좌우로 흔들흔들 */
     0%{transform:translate(0,0) rotate(0deg) scale(1,1)}
-    3%{transform:translate(0,-5px) rotate(-8deg) scale(1,1)}
-    6.5%{transform:translate(0,0) rotate(0deg) scale(1,1)}
-    10%{transform:translate(0,-5px) rotate(8deg) scale(1,1)}
-    13.5%{transform:translate(0,0) rotate(0deg) scale(1,1)}
-    17%{transform:translate(0,-5px) rotate(-8deg) scale(1,1)}
-    20%{transform:translate(0,0) rotate(6deg) scale(1,1)}
-    22.5%{transform:translate(0,4px) rotate(0deg) scale(1.08,.9)}
-    24.3%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+    2.4%{transform:translate(0,-5px) rotate(-8deg) scale(1,1)}
+    5.1%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+    7.9%{transform:translate(0,-5px) rotate(8deg) scale(1,1)}
+    10.6%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+    13.4%{transform:translate(0,-5px) rotate(-8deg) scale(1,1)}
+    15.7%{transform:translate(0,0) rotate(6deg) scale(1,1)}
+    17.7%{transform:translate(0,4px) rotate(0deg) scale(1.08,.9)}
+    19.1%{transform:translate(0,0) rotate(0deg) scale(1,1)}
     /* ② 0.45~0.95s: 오른쪽 옆 눈밭으로 포물선 깡충 점프 */
-    30%{transform:translate(calc(var(--jx) * .18), -22px) rotate(-7deg) scale(.97,1.03)}
-    37.8%{transform:translate(calc(var(--jx) * .55), -34px) rotate(-4deg) scale(.94,1)}
-    45%{transform:translate(calc(var(--jx) * .86), -8px) rotate(3deg) scale(.87,.96)}
-    48.5%{transform:translate(calc(var(--jx) * .95), 34px) rotate(1deg) scale(.85,.9)}
-    51.4%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.9,.78)}
-    /* ③ 0.95~1.85s: 착지한 자리에서 깡충깡충 박수·환호 */
-    55.7%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.84,1)}
-    59.5%{transform:translate(var(--jx), calc(var(--jy) - 11px)) rotate(-3deg) scale(.83,.86)}
-    63.8%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
-    67.6%{transform:translate(var(--jx), calc(var(--jy) - 13px)) rotate(3deg) scale(.83,.86)}
-    71.9%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
-    75.7%{transform:translate(var(--jx), calc(var(--jy) - 12px)) rotate(-3deg) scale(.83,.86)}
-    80%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
-    83.8%{transform:translate(var(--jx), calc(var(--jy) - 13px)) rotate(3deg) scale(.83,.86)}
-    88.1%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
-    91.9%{transform:translate(var(--jx), calc(var(--jy) - 11px)) rotate(-3deg) scale(.83,.86)}
-    96.2%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
+    23.6%{transform:translate(calc(var(--jx) * .18), -22px) rotate(-7deg) scale(.97,1.03)}
+    29.8%{transform:translate(calc(var(--jx) * .55), -34px) rotate(-4deg) scale(.94,1)}
+    35.4%{transform:translate(calc(var(--jx) * .86), -8px) rotate(3deg) scale(.87,.96)}
+    38.2%{transform:translate(calc(var(--jx) * .95), 34px) rotate(1deg) scale(.85,.9)}
+    40.5%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.9,.78)}
+    /* ③ 0.95~2.35s: 착지한 자리에서 깡충깡충 박수·환호 */
+    45.8%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.84,1)}
+    50.4%{transform:translate(var(--jx), calc(var(--jy) - 11px)) rotate(-3deg) scale(.83,.86)}
+    55.7%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
+    60.3%{transform:translate(var(--jx), calc(var(--jy) - 13px)) rotate(3deg) scale(.83,.86)}
+    65.6%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
+    70.2%{transform:translate(var(--jx), calc(var(--jy) - 12px)) rotate(-3deg) scale(.83,.86)}
+    75.5%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
+    80.2%{transform:translate(var(--jx), calc(var(--jy) - 13px)) rotate(3deg) scale(.83,.86)}
+    85.4%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
+    90.1%{transform:translate(var(--jx), calc(var(--jy) - 11px)) rotate(-3deg) scale(.83,.86)}
+    95.3%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.86,.82)}
     100%{transform:translate(var(--jx), var(--jy)) rotate(0deg) scale(.84)}
   }
-  .stage.opening .sheep{animation:sheepOpen 1.85s linear both}
+  .stage.opening .sheep{animation:sheepOpen 2.35s linear both}
   @keyframes sheepOpen{
     0%{transform:scale(1,1) rotate(0deg)}
-    5%{transform:scale(1.04,.96) rotate(-2deg)}
-    10%{transform:scale(.97,1.04) rotate(2deg)}
-    15%{transform:scale(1.04,.96) rotate(-2deg)}
-    20%{transform:scale(.98,1.03) rotate(2deg)}
-    24.3%{transform:scale(1.1,.86) rotate(0deg)}
-    30%{transform:scale(.94,1.08) rotate(-6deg)}
-    37.8%{transform:scale(1,1) rotate(-2deg)}
-    45%{transform:scale(.98,1.03) rotate(5deg)}
-    51.4%{transform:scale(1.12,.84) rotate(0deg)}
-    55.7%{transform:scale(.95,1.07) rotate(0deg)}
-    59.5%{transform:scale(1.05,.95) rotate(-2deg)}
-    63.8%{transform:scale(1,1) rotate(0deg)}
-    67.6%{transform:scale(1.05,.95) rotate(2deg)}
-    71.9%{transform:scale(1,1) rotate(0deg)}
-    75.7%{transform:scale(1.05,.95) rotate(-2deg)}
-    80%{transform:scale(1,1) rotate(0deg)}
-    83.8%{transform:scale(1.05,.95) rotate(2deg)}
-    88.1%{transform:scale(1,1) rotate(0deg)}
-    91.9%{transform:scale(1.05,.95) rotate(-2deg)}
-    96.2%{transform:scale(1,1) rotate(0deg)}
+    3.9%{transform:scale(1.04,.96) rotate(-2deg)}
+    7.9%{transform:scale(.97,1.04) rotate(2deg)}
+    11.8%{transform:scale(1.04,.96) rotate(-2deg)}
+    15.7%{transform:scale(.98,1.03) rotate(2deg)}
+    19.1%{transform:scale(1.1,.86) rotate(0deg)}
+    23.6%{transform:scale(.94,1.08) rotate(-6deg)}
+    29.8%{transform:scale(1,1) rotate(-2deg)}
+    35.4%{transform:scale(.98,1.03) rotate(5deg)}
+    40.5%{transform:scale(1.12,.84) rotate(0deg)}
+    45.8%{transform:scale(.95,1.07) rotate(0deg)}
+    50.4%{transform:scale(1.05,.95) rotate(-2deg)}
+    55.7%{transform:scale(1,1) rotate(0deg)}
+    60.3%{transform:scale(1.05,.95) rotate(2deg)}
+    65.6%{transform:scale(1,1) rotate(0deg)}
+    70.2%{transform:scale(1.05,.95) rotate(-2deg)}
+    75.5%{transform:scale(1,1) rotate(0deg)}
+    80.2%{transform:scale(1.05,.95) rotate(2deg)}
+    85.4%{transform:scale(1,1) rotate(0deg)}
+    90.1%{transform:scale(1.05,.95) rotate(-2deg)}
+    95.3%{transform:scale(1,1) rotate(0deg)}
     100%{transform:scale(1,1) rotate(0deg)}
   }
-  /* ③ 0.95~1.85s: 앞발 2개를 살짝 들어 좌우로 톡톡 마주치는 박수 */
-  .stage.opening .sheep-paw-l{animation:pawClapL 1.85s ease-in-out both}
-  .stage.opening .sheep-paw-r{animation:pawClapR 1.85s ease-in-out both}
+  /* ③ 0.95~2.35s: 앞발 2개를 살짝 들어 좌우로 톡톡 마주치는 박수 */
+  .stage.opening .sheep-paw-l{animation:pawClapL 2.35s ease-in-out both}
+  .stage.opening .sheep-paw-r{animation:pawClapR 2.35s ease-in-out both}
   @keyframes pawClapL{
-    0%,51.4%{transform:translateY(0) rotate(0deg)}
+    0%,40.5%{transform:translateY(0) rotate(0deg)}
+    45.8%{transform:translateY(-5px) rotate(16deg)}
+    50.4%{transform:translateY(0) rotate(2deg)}
     55.7%{transform:translateY(-5px) rotate(16deg)}
-    59.5%{transform:translateY(0) rotate(2deg)}
-    63.8%{transform:translateY(-5px) rotate(16deg)}
-    67.6%{transform:translateY(0) rotate(2deg)}
-    71.9%{transform:translateY(-5px) rotate(16deg)}
-    75.7%{transform:translateY(0) rotate(2deg)}
-    80%{transform:translateY(-5px) rotate(16deg)}
-    83.8%{transform:translateY(0) rotate(2deg)}
-    88.1%{transform:translateY(-5px) rotate(16deg)}
-    91.9%{transform:translateY(0) rotate(2deg)}
-    96.2%{transform:translateY(-5px) rotate(16deg)}
+    60.3%{transform:translateY(0) rotate(2deg)}
+    65.6%{transform:translateY(-5px) rotate(16deg)}
+    70.2%{transform:translateY(0) rotate(2deg)}
+    75.5%{transform:translateY(-5px) rotate(16deg)}
+    80.2%{transform:translateY(0) rotate(2deg)}
+    85.4%{transform:translateY(-5px) rotate(16deg)}
+    90.1%{transform:translateY(0) rotate(2deg)}
+    95.3%{transform:translateY(-5px) rotate(16deg)}
     100%{transform:translateY(0) rotate(0deg)}
   }
   @keyframes pawClapR{
-    0%,51.4%{transform:translateY(0) rotate(0deg)}
+    0%,40.5%{transform:translateY(0) rotate(0deg)}
+    45.8%{transform:translateY(-5px) rotate(-16deg)}
+    50.4%{transform:translateY(0) rotate(-2deg)}
     55.7%{transform:translateY(-5px) rotate(-16deg)}
-    59.5%{transform:translateY(0) rotate(-2deg)}
-    63.8%{transform:translateY(-5px) rotate(-16deg)}
-    67.6%{transform:translateY(0) rotate(-2deg)}
-    71.9%{transform:translateY(-5px) rotate(-16deg)}
-    75.7%{transform:translateY(0) rotate(-2deg)}
-    80%{transform:translateY(-5px) rotate(-16deg)}
-    83.8%{transform:translateY(0) rotate(-2deg)}
-    88.1%{transform:translateY(-5px) rotate(-16deg)}
-    91.9%{transform:translateY(0) rotate(-2deg)}
-    96.2%{transform:translateY(-5px) rotate(-16deg)}
+    60.3%{transform:translateY(0) rotate(-2deg)}
+    65.6%{transform:translateY(-5px) rotate(-16deg)}
+    70.2%{transform:translateY(0) rotate(-2deg)}
+    75.5%{transform:translateY(-5px) rotate(-16deg)}
+    80.2%{transform:translateY(0) rotate(-2deg)}
+    85.4%{transform:translateY(-5px) rotate(-16deg)}
+    90.1%{transform:translateY(0) rotate(-2deg)}
+    95.3%{transform:translateY(-5px) rotate(-16deg)}
     100%{transform:translateY(0) rotate(0deg)}
   }
   /* 머리·발 주변 금빛 반짝이 3개 */
-  .stage.opening .clap-spark{animation:clapSpark 1.85s ease-in-out both}
+  .stage.opening .clap-spark{animation:clapSpark 2.35s ease-in-out both}
   @keyframes clapSpark{
-    0%,51.4%{opacity:0;transform:scale(.4) rotate(0deg)}
-    56%{opacity:1;transform:scale(1.1) rotate(18deg)}
-    60%{opacity:.35;transform:scale(.72) rotate(36deg)}
-    64.5%{opacity:1;transform:scale(1.18) rotate(54deg)}
-    68.5%{opacity:.3;transform:scale(.7) rotate(72deg)}
-    73%{opacity:1;transform:scale(1.12) rotate(90deg)}
-    77%{opacity:.3;transform:scale(.7) rotate(108deg)}
-    81.5%{opacity:1;transform:scale(1.16) rotate(126deg)}
-    85.5%{opacity:.3;transform:scale(.7) rotate(144deg)}
-    90%{opacity:1;transform:scale(1.1) rotate(162deg)}
-    94%{opacity:.3;transform:scale(.7) rotate(180deg)}
+    0%,40.5%{opacity:0;transform:scale(.4) rotate(0deg)}
+    46.1%{opacity:1;transform:scale(1.1) rotate(18deg)}
+    51%{opacity:.35;transform:scale(.72) rotate(36deg)}
+    56.5%{opacity:1;transform:scale(1.18) rotate(54deg)}
+    61.4%{opacity:.3;transform:scale(.7) rotate(72deg)}
+    66.9%{opacity:1;transform:scale(1.12) rotate(90deg)}
+    71.8%{opacity:.3;transform:scale(.7) rotate(108deg)}
+    77.3%{opacity:1;transform:scale(1.16) rotate(126deg)}
+    82.2%{opacity:.3;transform:scale(.7) rotate(144deg)}
+    87.8%{opacity:1;transform:scale(1.1) rotate(162deg)}
+    92.7%{opacity:.3;transform:scale(.7) rotate(180deg)}
     100%{opacity:0;transform:scale(.4) rotate(200deg)}
   }
-  /* ③ 0.95~1.85s: 뚜껑이 펑! 열리며 빛줄기·불꽃이 터지고, 뚜껑은 위로 날아오른다 */
+  /* ③ 0.95~2.35s: 뚜껑이 펑! 열리며 빛줄기·불꽃이 터지고, 뚜껑은 위로 날아오른다 */
   .stage.opening .gift-bow{animation:none}
-  .stage.opening .gift-lid{animation:lidOpen 1.85s linear both}
+  .stage.opening .gift-lid{animation:lidOpen 2.35s linear both}
   @keyframes lidOpen{
     0%{transform:translate(0,0) rotate(0deg);opacity:1}
-    8%{transform:translate(-1px,-3px) rotate(-1.6deg)}
-    14%{transform:translate(1px,-1px) rotate(1.2deg)}
-    20%{transform:translate(-1px,-4px) rotate(-1.8deg)}
-    26%{transform:translate(1px,-1px) rotate(1.3deg)}
-    32%{transform:translate(-1px,-4px) rotate(-1.5deg)}
-    38%{transform:translate(1px,-1px) rotate(1.4deg)}
-    44%{transform:translate(-1px,-5px) rotate(-2deg)}
-    49%{transform:translate(0,-4px) rotate(-2deg);opacity:1}
-    51.4%{transform:translate(-2px,-18px) rotate(-7deg) scale(1.04,.96);opacity:1}
-    60%{transform:translate(-6px,-56px) rotate(-19deg);opacity:1}
-    72%{transform:translate(-10px,-92px) rotate(-30deg);opacity:1}
-    85%{transform:translate(-14px,-118px) rotate(-39deg);opacity:.9}
-    95%{transform:translate(-16px,-132px) rotate(-44deg);opacity:.45}
+    6.3%{transform:translate(-1px,-3px) rotate(-1.6deg)}
+    11%{transform:translate(1px,-1px) rotate(1.2deg)}
+    15.7%{transform:translate(-1px,-4px) rotate(-1.8deg)}
+    20.5%{transform:translate(1px,-1px) rotate(1.3deg)}
+    25.2%{transform:translate(-1px,-4px) rotate(-1.5deg)}
+    29.9%{transform:translate(1px,-1px) rotate(1.4deg)}
+    34.6%{transform:translate(-1px,-5px) rotate(-2deg)}
+    38.6%{transform:translate(0,-4px) rotate(-2deg);opacity:1}
+    40.5%{transform:translate(-2px,-18px) rotate(-7deg) scale(1.04,.96);opacity:1}
+    51%{transform:translate(-6px,-56px) rotate(-19deg);opacity:1}
+    65.7%{transform:translate(-10px,-92px) rotate(-30deg);opacity:1}
+    81.6%{transform:translate(-14px,-118px) rotate(-39deg);opacity:.9}
+    93.9%{transform:translate(-16px,-132px) rotate(-44deg);opacity:.45}
     100%{transform:translate(-17px,-138px) rotate(-45deg);opacity:0}
   }
   .stage.opening .gift-rays .ray{animation:rayBurst .65s ease-out .95s both}
@@ -886,15 +886,15 @@
     .gift,.gift-halo,.gift-halo::before,.gift-lid,.gift-bow,.gift-leak,.gift-rays .ray,.hint-main,.mascot::before,
     .sheep,.sheep-shadow,.sheep-body,.sheep-head,.sheep-ear-l,.sheep-ear-r,.sheep-bell,.sheep-eyes,.spark,.photo::after,.portrait-sparks i{animation:none}
     /* 복상자 오프닝 연출은 '애니메이션 줄이기' 설정에서도 생략하지 않는다 */
-    .stage.opening .gift{animation:giftCharge 1.85s cubic-bezier(.3,0,.42,1) both}
-    .stage.opening .gift-halo{animation:haloOpen 1.85s ease-in both}
-    .stage.opening .mascot{animation:mascotOpen 1.85s linear both}
-    .stage.opening .sheep{animation:sheepOpen 1.85s linear both}
-    .stage.opening .sheep-paw-l{animation:pawClapL 1.85s ease-in-out both}
-    .stage.opening .sheep-paw-r{animation:pawClapR 1.85s ease-in-out both}
-    .stage.opening .clap-spark{animation:clapSpark 1.85s ease-in-out both}
+    .stage.opening .gift{animation:giftCharge 2.35s cubic-bezier(.3,0,.42,1) both}
+    .stage.opening .gift-halo{animation:haloOpen 2.35s ease-in both}
+    .stage.opening .mascot{animation:mascotOpen 2.35s linear both}
+    .stage.opening .sheep{animation:sheepOpen 2.35s linear both}
+    .stage.opening .sheep-paw-l{animation:pawClapL 2.35s ease-in-out both}
+    .stage.opening .sheep-paw-r{animation:pawClapR 2.35s ease-in-out both}
+    .stage.opening .clap-spark{animation:clapSpark 2.35s ease-in-out both}
     .stage.opening .gift-bow{animation:none}
-    .stage.opening .gift-lid{animation:lidOpen 1.85s linear both}
+    .stage.opening .gift-lid{animation:lidOpen 2.35s linear both}
     .stage.opening .gift-rays .ray{animation:rayBurst .65s ease-out .95s both}
     .stage.opening .gift-leak{animation:leakBurst .6s ease-out .95s both}
     .stage.opening .gift-spill{animation:spill .75s ease-out .95s both}
@@ -2370,10 +2370,10 @@
     resetMotion();
   }
 
-  /* ── 시작: 복상자 오프닝 연출(약 1.85초) 후 started 단계로 전환해 영상 재생 ── */
-  var OPENING_MS = 1850;   // 오프닝 전체 길이(ms)
+  /* ── 시작: 복상자 오프닝 연출(약 2.35초) 후 started 단계로 전환해 영상 재생 ── */
+  var OPENING_MS = 2350;   // 오프닝 전체 길이(ms) — 폭죽 연쇄(0.95~2.36초)를 충분히 즐긴 뒤 전환
   var LID_POP_MS = 950;    // 뚜껑이 펑! 열리는 시점(ms) — 양이 오른쪽 눈밭에 착지해 박수
-  var PLAY_DELAY_MS = 100; // started 전환 뒤 포스터를 잠깐 보여 주고 재생 시작(ms)
+  var PLAY_DELAY_MS = 100; // started 전환 뒤 포스터를 잠깐 보여 주고 재생 시작(ms) → 영상은 클릭+2.45초에 시작
   var isOpening = false;
   var openingTimers = [];
   var openPos = { x: 0, y: 0 };
@@ -2416,7 +2416,8 @@
 
   /* 복상자 오프닝 효과음: 클릭 핸들러 안에서 동기적으로 play()를 호출해
      모바일에서도 차단되지 않게 한다. 파일 앞 0.43초는 상자가 부풀어 오르는 소리,
-     0.95초에 '펑' 터지고 1.02초쯤 환호성이 올라 2.04초에 끝난다(영상 목소리 시작 전). */
+     0.95초에 '펑' 터지고 1.02초쯤 환호성이 올라 1.2~2.36초 연쇄 폭죽이 이어지며
+     2.4~4.8초 잔불 여운이 영상 목소리(클릭+약 2.6초)를 덮지 않게 낮게 깔린다. */
   function playCelebration(){
     if (!celebrationAudio) return;
     try { celebrationAudio.pause(); } catch (e){}
@@ -2494,7 +2495,7 @@
       launchShell(W * 0.76, H * 0.12, 3, bx, by - 10);
     }, LID_POP_MS));
 
-    // 1.85초: 상자에서 영상 액자가 뿅! 올라오며 영상 재생
+    // 2.35초: 상자에서 영상 액자가 뿅! 올라오며 영상 재생
     openingTimers.push(setTimeout(finishOpening, OPENING_MS));
   }
 
