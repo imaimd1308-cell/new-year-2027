@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b132b">
+<title>2027 새해 인사 — 임만식 강사</title>
+<meta name="description" content="2027 버튼을 눌러 임만식 강사의 목소리 새해 인사를 들어보세요.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 인사">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027년 새해 인사가 도착했습니다">
+<meta property="og:description" content="2027 버튼을 눌러 임만식 강사의 목소리 새해 인사를 들어보세요.">
+<meta property="og:image" content="https://imaimd1308-cell.github.io/new-year-2027/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:url" content="https://imaimd1308-cell.github.io/new-year-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 새해 인사가 도착했습니다">
+<meta name="twitter:description" content="2027 버튼을 눌러 임만식 강사의 목소리 새해 인사를 들어보세요.">
+<meta name="twitter:image" content="https://imaimd1308-cell.github.io/new-year-2027/og-card.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b132b'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23f5d061' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23f5d061'%3E2027%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --navy:#0b132b;
+    --navy-2:#101c40;
+    --gold:#f5d061;
+    --gold-2:#d4af37;
+    --gold-pale:#ffe9a8;
+    --cream:#f6f1e2;
+    --muted:#c3cde6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden;background:var(--navy)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",Roboto,sans-serif;
+    color:var(--cream);
+    display:flex;justify-content:center;
+    background:
+      radial-gradient(1100px 720px at 50% -12%, rgba(46,70,140,.55), transparent 62%),
+      radial-gradient(720px 520px at 108% 108%, rgba(212,175,55,.16), transparent 60%),
+      radial-gradient(620px 520px at -8% 92%, rgba(212,175,55,.12), transparent 60%),
+      linear-gradient(180deg,#0c1530 0%, #0b132b 48%, #080e21 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 은은한 별가루 배경 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+    background-image:
+      radial-gradient(circle at 22% 28%, rgba(255,235,170,.65) 0 1px, transparent 1.7px),
+      radial-gradient(circle at 72% 64%, rgba(255,255,255,.45) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 46% 86%, rgba(245,208,97,.6) 0 1.1px, transparent 1.8px),
+      radial-gradient(circle at 88% 18%, rgba(255,240,190,.5) 0 1px, transparent 1.5px);
+    background-size:170px 170px, 230px 230px, 140px 140px, 290px 290px;
+    animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.4}to{opacity:.75}}
+
+  .stage{
+    position:relative;z-index:1;
+    width:min(100vw,520px);
+    height:100vh;
+    height:100dvh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(env(safe-area-inset-bottom,0px) + 12px);
+    overflow:hidden;
+  }
+
+  /* ── 상단 배지 ── */
+  .top{flex:0 0 auto;display:flex;justify-content:center}
+  .badge{
+    font-size:clamp(10.5px,3.1vw,12.5px);font-weight:600;
+    letter-spacing:.3em;padding:8px 14px 8px 20px;
+    color:var(--gold-pale);
+    border:1px solid rgba(212,175,55,.72);
+    border-radius:999px;
+    background:linear-gradient(180deg, rgba(245,208,97,.16), rgba(245,208,97,.04));
+    box-shadow:0 0 20px rgba(245,208,97,.18), inset 0 0 12px rgba(245,208,97,.1);
+    text-shadow:0 0 12px rgba(245,208,97,.45);
+    white-space:nowrap;
+  }
+
+  /* ── 중앙 무대 ── */
+  .hero{position:relative;flex:1 1 auto;width:100%;min-height:0}
+
+  .intro{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(10px,2.4dvh,20px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .started .intro{opacity:0;transform:scale(.5);pointer-events:none}
+
+  .btn-wrap{position:relative;display:grid;place-items:center;margin-bottom:clamp(4px,1.4dvh,10px)}
+  .halo{
+    position:absolute;width:136%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(245,208,97,.5) 0%, rgba(245,208,97,.16) 42%, transparent 70%);
+    filter:blur(10px);pointer-events:none;
+    animation:halo 2.1s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+
+  .open-btn{
+    position:relative;z-index:1;
+    width:clamp(156px, 40vmin, 232px);aspect-ratio:1;border-radius:50%;
+    border:0;padding:0;margin:0;cursor:pointer;
+    display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 32% 25%, #38549e 0%, #1c2e60 36%, #0e1838 68%, #070c1f 100%);
+    box-shadow:
+      0 0 0 3px #e2bd4e,
+      0 0 0 7px rgba(245,208,97,.22),
+      0 0 0 8px rgba(212,175,55,.38),
+      0 16px 34px rgba(0,0,0,.6),
+      inset 0 4px 12px rgba(255,255,255,.14),
+      inset 0 -10px 24px rgba(0,0,0,.55),
+      inset 0 0 30px rgba(245,208,97,.22);
+    animation:beat 2.1s ease-in-out infinite;
+    transition:transform .15s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .open-btn:active{transform:scale(.96)}
+  .open-btn::before{
+    content:"";position:absolute;inset:-45%;pointer-events:none;
+    background:linear-gradient(115deg, transparent 42%, rgba(255,244,200,.32) 50%, transparent 58%);
+    transform:translateX(-70%);
+    animation:sheen 3.4s ease-in-out infinite;
+  }
+  .open-btn::after{
+    content:"";position:absolute;inset:11px;border-radius:50%;
+    border:1px dashed rgba(245,208,97,.42);pointer-events:none;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  @keyframes sheen{0%,52%{transform:translateX(-72%)}86%,100%{transform:translateX(72%)}}
+
+  .open-btn .num{
+    position:relative;
+    font-family:Georgia,"Times New Roman","Noto Serif KR",serif;
+    font-weight:700;font-size:clamp(50px,13.2vmin,76px);letter-spacing:.02em;line-height:1;
+    background:linear-gradient(180deg,#fff4c8 0%, #f5d061 46%, #c8962a 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(245,208,97,.5));
+    transform:translateY(-2px);
+  }
+
+  .hint-main{
+    margin:0;font-size:clamp(17px,4.8vw,21px);font-weight:700;
+    color:var(--gold-pale);letter-spacing:.02em;
+    text-shadow:0 0 14px rgba(245,208,97,.42);
+    animation:blink 2.2s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.62}}
+  .hint-sub{margin:0;font-size:clamp(12.5px,3.5vw,14.5px);color:var(--muted);letter-spacing:.01em}
+
+  /* ── 초상화 ── */
+  .portrait-wrap{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:scale(.18);pointer-events:none;
+  }
+  .started .portrait-wrap{
+    opacity:1;pointer-events:auto;
+    animation:popIn .9s cubic-bezier(.2,1.35,.35,1) both;
+  }
+  @keyframes popIn{
+    0%{opacity:0;transform:scale(.15) rotate(-10deg)}
+    55%{opacity:1;transform:scale(1.12) rotate(2deg)}
+    76%{transform:scale(.96) rotate(-1deg)}
+    100%{transform:scale(1) rotate(0deg)}
+  }
+
+  .frame{
+    position:relative;
+    width:min(72vw, 330px, 36dvh);
+    aspect-ratio:3 / 4;
+    --lvl:0;
+  }
+  .frame-glow{
+    position:absolute;inset:-14px;border-radius:40px;pointer-events:none;
+    background:radial-gradient(closest-side, rgba(245,208,97,.9) 0%, rgba(212,175,55,.42) 55%, transparent 78%);
+    filter:blur(22px);
+    opacity:calc(.22 + var(--lvl, 0) * .78);
+    transition:opacity .06s linear;
+  }
+  .ring{
+    position:absolute;inset:0;border-radius:26px;padding:4px;z-index:1;
+    background:linear-gradient(145deg,#ffeeb4 0%, #d4af37 28%, #8a6a1c 50%, #f5d061 72%, #fff2c4 100%);
+    box-shadow:0 12px 32px rgba(0,0,0,.6), 0 0 0 1px rgba(255,233,168,.28), 0 0 26px rgba(245,208,97,.25);
+  }
+  .ring::after{
+    content:"";position:absolute;inset:-1px;border-radius:27px;pointer-events:none;
+    box-shadow:0 0 22px 4px rgba(255,226,140, calc(.15 + var(--lvl, 0) * .6));
+  }
+  .photo{
+    position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;
+    background:#0b132b;
+    transform:translateZ(0);
+    box-shadow:inset 0 0 24px rgba(3,7,18,.55);
+  }
+  .photo img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+  }
+  .suit-open{opacity:0;will-change:opacity}
+
+  /* ── 하단 패널 ── */
+  .panel{
+    flex:0 0 auto;width:100%;z-index:2;
+    display:flex;flex-direction:column;gap:clamp(10px,2dvh,14px);
+    padding-top:clamp(8px,1.8dvh,14px);
+    opacity:0;transform:translateY(14px);visibility:hidden;
+    transition:opacity .45s ease .2s, transform .45s ease .2s, visibility 0s linear .2s;
+  }
+  .started .panel{
+    opacity:1;transform:none;visibility:visible;
+    transition:opacity .45s ease .4s, transform .45s ease .4s, visibility 0s linear 0s;
+  }
+  .progress{
+    width:100%;height:8px;border-radius:99px;overflow:hidden;position:relative;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(245,208,97,.28);
+  }
+  .progress-fill{
+    height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#c99a2a 0%, #f5d061 55%, #ffeeb4 100%);
+    box-shadow:0 0 12px rgba(245,208,97,.65);
+  }
+  .buttons{display:flex;gap:12px}
+  .btn{
+    flex:1 1 0;height:48px;border-radius:14px;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .12s ease, box-shadow .2s ease, filter .2s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-replay{
+    border:0;color:#1c1608;
+    background:linear-gradient(180deg,#ffeeb4 0%, #f5d061 45%, #d4af37 100%);
+    box-shadow:0 6px 18px rgba(212,175,55,.38), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .ended .btn-replay{animation:replayPulse 1.3s ease-in-out infinite}
+  @keyframes replayPulse{0%,100%{box-shadow:0 6px 18px rgba(212,175,55,.38), 0 0 0 0 rgba(245,208,97,.55)}50%{box-shadow:0 6px 18px rgba(212,175,55,.5), 0 0 0 8px rgba(245,208,97,0)}}
+  .btn-copy{
+    border:1.5px solid rgba(212,175,55,.85);color:var(--gold-pale);
+    background:rgba(245,208,97,.09);
+    box-shadow:inset 0 0 14px rgba(245,208,97,.08);
+  }
+
+  .signature{
+    flex:0 0 auto;margin:clamp(8px,1.6dvh,12px) 0 0;
+    font-size:clamp(11px,3vw,12.5px);letter-spacing:.1em;
+    color:#cdb670;text-align:center;
+    text-shadow:0 0 10px rgba(245,208,97,.2);
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);
+    transform:translate(-50%, 10px);
+    padding:10px 18px;border-radius:999px;white-space:nowrap;
+    font-size:14px;font-weight:600;color:var(--gold-pale);
+    background:rgba(16,28,64,.94);
+    border:1px solid rgba(212,175,55,.75);
+    box-shadow:0 8px 24px rgba(0,0,0,.5), 0 0 18px rgba(245,208,97,.2);
+    opacity:0;pointer-events:none;z-index:40;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  #confetti{
+    position:fixed;inset:0;pointer-events:none;z-index:30;
+  }
+
+  @media (max-height:560px){
+    .hint-main{font-size:15px}
+    .hint-sub{font-size:11.5px}
+    .btn{height:42px;font-size:15px}
+    .signature{margin-top:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .open-btn,.halo,.open-btn::before,.hint-main,body::before{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <header class="top">
+    <div class="badge">2027 HAPPY NEW YEAR</div>
+  </header>
+
+  <main class="hero">
+    <div class="intro" id="intro">
+      <div class="btn-wrap">
+        <div class="halo" aria-hidden="true"></div>
+        <button class="open-btn" id="openBtn" type="button" aria-label="2027 새해 인사 열기">
+          <span class="num">2027</span>
+        </button>
+      </div>
+      <p class="hint-main">여기를 눌러 보세요</p>
+      <p class="hint-sub">임만식 강사의 새해 인사가 도착했습니다</p>
+    </div>
+
+    <div class="portrait-wrap" id="portrait">
+      <div class="frame" id="frame">
+        <div class="frame-glow" aria-hidden="true"></div>
+        <div class="ring">
+          <div class="photo">
+            <img class="suit-closed" src="assets/suit-closed.jpg" alt="정장을 입고 새해 인사를 전하는 임만식 강사" width="800" height="1067" draggable="false" decoding="sync">
+            <img class="suit-open" id="suitOpen" src="assets/suit-open.jpg" alt="" aria-hidden="true" width="800" height="1067" draggable="false" decoding="sync">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="panel" id="panel" aria-label="재생 조작">
+    <div class="progress" id="progress" role="progressbar" aria-label="재생 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="buttons">
+      <button class="btn btn-replay" id="btnReplay" type="button">다시 듣기</button>
+      <button class="btn btn-copy" id="btnCopy" type="button">링크 복사</button>
+    </div>
+  </section>
+
+  <p class="signature">AI 에이전트 전문강사 임만식 드림</p>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<audio id="greeting" preload="auto" playsinline>
+  <source src="assets/greeting.mp3" type="audio/mpeg">
+  <source src="assets/greeting.m4a" type="audio/mp4">
+</audio>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 음성 크기 fallback용 사전 계산 RMS 엔벨로프 (25fps, 0~9) ── */
+  var ENV = "00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000100000000003999999999999975687877887854445753003332000013210000000200000499700006218985676532100000000000031000089620899600053877750003056777500000005620024464443598832567630004630000244311000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+  var ENV_FPS = 25;
+  var PAGE_URL = 'https://imaimd1308-cell.github.io/new-year-2027/';
+
+  var stage = document.getElementById('stage');
+  var openBtn = document.getElementById('openBtn');
+  var audio = document.getElementById('greeting');
+  var suitOpen = document.getElementById('suitOpen');
+  var frame = document.getElementById('frame');
+  var fill = document.getElementById('progressFill');
+  var progress = document.getElementById('progress');
+  var btnReplay = document.getElementById('btnReplay');
+  var btnCopy = document.getElementById('btnCopy');
+  var toast = document.getElementById('toast');
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+
+  var started = false;
+  var rafId = null;
+  var actx = null, analyser = null, timeData = null;
+  var useFallback = true;
+  var silentFrames = 0;
+  var loudFrames = 0;
+  var cur = 0;
+  var lastPct = -1;
+  var toastTimer = null;
+
+  /* ── 파티클 ── */
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function sizeCanvas(){
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  var COLORS = ['#f5d061','#ffe9a8','#d4af37','#fff6d5','#e8c14a','#ffffff','#ffd76a','#c99a2a'];
+  var parts = [];
+  function rand(a, b){ return a + Math.random() * (b - a); }
+  function spawn(x, y, count, opts){
+    opts = opts || {};
+    var dir = (opts.dir === undefined) ? -Math.PI / 2 : opts.dir;
+    var spread = opts.spread === undefined ? Math.PI * 2 : opts.spread;
+    var power = opts.power || 1;
+    for (var i = 0; i < count; i++){
+      var ang = dir + rand(-spread / 2, spread / 2);
+      var spd = rand(4.5, 14.5) * power;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * spd + rand(-1.4, 1.4),
+        vy: Math.sin(ang) * spd + rand(-1.4, 1.4),
+        w: rand(4, 9), h: rand(6, 13),
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        rot: rand(0, Math.PI * 2), vr: rand(-0.24, 0.24),
+        life: rand(70, 130), age: 0,
+        shape: Math.random() < 0.3 ? 'circle' : 'rect',
+        sway: rand(0, Math.PI * 2), swaySpd: rand(0.05, 0.14)
+      });
+    }
+  }
+  function fireConfetti(x, y){
+    var s = Math.min(Math.max(window.innerWidth, 320), 480) / 390;
+    spawn(x, y, 85, { power: 1.0 * s });
+    spawn(window.innerWidth * 0.06, window.innerHeight * 0.74, 34, { dir: -Math.PI * 0.32, spread: 0.95, power: 1.2 * s });
+    spawn(window.innerWidth * 0.94, window.innerHeight * 0.74, 34, { dir: -Math.PI * 0.68, spread: 0.95, power: 1.2 * s });
+  }
+  function updateConfetti(){
+    if (!parts.length) return;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = parts.length - 1; i >= 0; i--){
+      var p = parts[i];
+      p.age++;
+      p.vy += 0.16;
+      p.vx *= 0.985;
+      p.vy *= 0.99;
+      p.x += p.vx + Math.sin(p.sway + p.age * p.swaySpd) * 0.9;
+      p.y += p.vy;
+      p.rot += p.vr;
+      if (p.age >= p.life || p.y > window.innerHeight + 40){ parts.splice(i, 1); continue; }
+      var alpha = Math.min(1, (p.life - p.age) / 26);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'circle'){
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        var wob = 0.55 + 0.45 * Math.abs(Math.cos(p.sway + p.age * p.swaySpd));
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w * wob, p.h);
+      }
+      ctx.restore();
+    }
+    if (!parts.length) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  /* ── Web Audio ── */
+  function initAudioGraph(){
+    if (actx) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC){ useFallback = true; return; }
+      actx = new AC();
+      var src = actx.createMediaElementSource(audio);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 1024;
+      analyser.smoothingTimeConstant = 0.35;
+      src.connect(analyser);
+      analyser.connect(actx.destination);
+      timeData = new Uint8Array(analyser.fftSize);
+      useFallback = false;
+      silentFrames = 0;
+    } catch (err){
+      console.warn('Web Audio unavailable, using envelope fallback', err);
+      actx = null; analyser = null; timeData = null;
+      useFallback = true;
+    }
+  }
+
+  function envLevel(t){
+    var x = t * ENV_FPS;
+    var i = Math.floor(x);
+    if (i < 0) i = 0;
+    if (i >= ENV.length) return 0;
+    var a = ENV.charCodeAt(i) - 48;
+    var b = (i + 1 < ENV.length) ? ENV.charCodeAt(i + 1) - 48 : a;
+    var f = x - i;
+    var d = a + (b - a) * f;
+    return Math.pow(d / 9, 0.9);
+  }
+
+  function readRms(){
+    analyser.getByteTimeDomainData(timeData);
+    var sum = 0, n = timeData.length;
+    for (var i = 0; i < n; i++){
+      var v = (timeData[i] - 128) / 128;
+      sum += v * v;
+    }
+    return Math.sqrt(sum / n);
+  }
+
+  /* ── 메인 루프 ── */
+  function loop(){
+    rafId = requestAnimationFrame(loop);
+    updateConfetti();
+    if (!started) return;
+
+    // 진행 바
+    var dur = audio.duration;
+    if (dur && isFinite(dur) && dur > 0){
+      var p = Math.min(1, audio.currentTime / dur);
+      fill.style.width = (p * 100).toFixed(2) + '%';
+      var pct = Math.round(p * 100);
+      if (pct !== lastPct){ lastPct = pct; progress.setAttribute('aria-valuenow', String(pct)); }
+    }
+
+    // 입 벌림 목표값
+    var target = 0;
+    var playing = !audio.paused && !audio.ended;
+    if (playing){
+      if (analyser && timeData){
+        var rms = readRms();
+        if (useFallback){
+          if (rms > 0.025){
+            loudFrames++;
+            if (loudFrames > 4){ useFallback = false; silentFrames = 0; }
+          } else {
+            loudFrames = 0;
+          }
+          if (useFallback) target = envLevel(audio.currentTime);
+        }
+        if (!useFallback){
+          if (rms < 0.004){
+            silentFrames++;
+            if (silentFrames > 15 && audio.currentTime > 0.4){
+              useFallback = true;
+              loudFrames = 0;
+              target = envLevel(audio.currentTime);
+            }
+          } else {
+            silentFrames = 0;
+            var lv = (rms - 0.022) / (0.15 - 0.022);
+            lv = lv < 0 ? 0 : (lv > 1 ? 1 : lv);
+            target = Math.pow(lv, 0.7);
+          }
+        }
+      } else {
+        target = envLevel(audio.currentTime);
+      }
+    }
+
+    var k = target > cur ? 0.55 : 0.30;
+    cur += (target - cur) * k;
+    if (cur < 0.004) cur = 0;
+    suitOpen.style.opacity = cur.toFixed(3);
+    frame.style.setProperty('--lvl', cur.toFixed(3));
+  }
+
+  function playFrom(t){
+    try {
+      audio.currentTime = t;
+      var p = audio.play();
+      if (p && p.catch){
+        p.catch(function(err){
+          console.warn('audio play rejected', err);
+          showToast('소리를 재생하지 못했습니다. 다시 눌러 주세요.');
+        });
+      }
+    } catch (err){
+      console.warn('audio play error', err);
+    }
+    silentFrames = 0;
+    loudFrames = 0;
+    useFallback = !analyser;
+  }
+
+  /* ── 시작 ── */
+  function start(){
+    if (started) return;
+    started = true;
+
+    initAudioGraph();
+    if (actx && actx.state !== 'running'){
+      try { actx.resume(); } catch (e){}
+    }
+
+    var r = openBtn.getBoundingClientRect();
+    var bx = r.left + r.width / 2;
+    var by = r.top + r.height / 2;
+
+    stage.classList.add('started');
+    fireConfetti(bx, by);
+    playFrom(0);
+    if (!rafId) rafId = requestAnimationFrame(loop);
+  }
+
+  openBtn.addEventListener('click', start);
+
+  audio.addEventListener('ended', function(){
+    stage.classList.add('ended');
+    cur = 0;
+    suitOpen.style.opacity = '0';
+    frame.style.setProperty('--lvl', '0');
+    fill.style.width = '100%';
+  });
+  audio.addEventListener('play', function(){ stage.classList.remove('ended'); });
+
+  btnReplay.addEventListener('click', function(){
+    if (!started) return;
+    stage.classList.remove('ended');
+    var r = btnReplay.getBoundingClientRect();
+    spawn(r.left + r.width / 2, r.top + r.height / 2, 26, { power: 0.7 });
+    playFrom(0);
+    if (!rafId) rafId = requestAnimationFrame(loop);
+  });
+
+  /* ── 링크 복사 ── */
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e){ return false; }
+  }
+  function copyLink(){
+    var url = PAGE_URL;
+    var done = function(){ showToast('링크가 복사되었습니다'); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        if (legacyCopy(url)) done();
+        else showToast('주소창의 링크를 복사해 주세요');
+      });
+    } else {
+      if (legacyCopy(url)) done();
+      else showToast('주소창의 링크를 복사해 주세요');
+    }
+  }
+  btnCopy.addEventListener('click', copyLink);
+})();
+</script>
+</body>
+</html>
