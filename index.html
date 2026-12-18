@@ -717,6 +717,8 @@
   .gb-backdrop.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease, visibility 0s linear 0s}
   .gb-dialog{
     position:relative;width:min(100%, 380px);
+    max-height:100%;
+    display:flex;flex-direction:column;
     padding:24px 22px 22px;border-radius:22px;
     background:linear-gradient(180deg, #16255a 0%, #0c1538 55%, #080e26 100%);
     border:1px solid rgba(212,175,55,.78);
@@ -725,6 +727,8 @@
     transform:translateY(14px) scale(.97);
     transition:transform .28s cubic-bezier(.2,.9,.3,1.1);
   }
+  .gb-dialog > *{flex-shrink:0}
+  .gb-dialog > .gb-submit{flex:0 0 auto}
   .gb-backdrop.open .gb-dialog{transform:none}
   .gb-dialog::before{
     content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
@@ -786,11 +790,52 @@
     color:#1c1608;box-shadow:0 8px 22px rgba(212,175,55,.38), inset 0 1px 0 rgba(255,255,255,.5);
   }
   .gb-submit[disabled]{opacity:.6;cursor:default}
+  .gb-reply-note{margin:12px 0 0;padding:8px 10px;border-radius:11px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.45;color:#ffe9a8;background:rgba(245,208,97,.09);border:1px solid rgba(212,175,55,.36);letter-spacing:.01em;overflow-wrap:anywhere}
+
+  /* ── 방명록 목록·1단계 대댓글 (v2) ── */
+  .gb-replybar{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 34px 10px 0;padding:7px 8px 7px 12px;border-radius:12px;
+    background:rgba(245,208,97,.14);border:1px solid rgba(212,175,55,.68);color:var(--gold-pale);font-size:13px;font-weight:700;line-height:1.35}
+  .gb-replybar.show{display:flex}
+  .gb-replybar span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .gb-reply-cancel{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(212,175,55,.7);background:rgba(5,10,30,.6);color:var(--cream);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .gb-reply-cancel:active{transform:scale(.95)}
+  .gb-host{display:inline-flex;align-items:center;margin-right:5px;padding:1px 6px 1px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:#3a2a05;
+    background:linear-gradient(180deg,#ffeeb4,#f5d061 55%,#d4af37);box-shadow:0 0 8px rgba(245,208,97,.4);vertical-align:1px}
+  .gb-host[hidden]{display:none}
+  .gb-eyebrow .gb-host{margin:0 0 0 6px;vertical-align:1px}
+  .gb-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.28)}
+  .gb-list-title{margin:0;font-size:13.5px;font-weight:800;color:var(--gold-pale);letter-spacing:.02em}
+  .gb-list-refresh{appearance:none;border:1px solid rgba(212,175,55,.5);background:rgba(245,208,97,.08);color:var(--gold-pale);border-radius:999px;height:30px;padding:0 10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .gb-list-refresh:active{transform:scale(.95)}
+  .gb-list-refresh[disabled]{opacity:.55}
+  .gb-list{flex:1 1 auto;flex-shrink:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    margin:9px -4px 0 0;padding:0 4px 2px 0;max-height:min(50vh, 420px)}
+  .gb-dialog > .gb-list{flex:1 1 auto;flex-shrink:1}
+  .gb-backdrop.gb-kbd .gb-list-head,.gb-backdrop.gb-kbd .gb-list,.gb-backdrop.gb-kbd .gb-reply-note{display:none}
+  .gb-list-note{margin:0;padding:16px 6px;text-align:center;font-size:12.5px;line-height:1.55;color:#aab5d6}
+  .gb-item{padding:11px 12px;border-radius:14px;background:rgba(5,10,30,.55);border:1px solid rgba(212,175,55,.28);margin-bottom:8px}
+  .gb-item:last-child{margin-bottom:0}
+  .gb-item-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .gb-item-nick{min-width:0;font-size:14px;font-weight:800;line-height:1.35;color:#fff5d6;overflow-wrap:anywhere}
+  .gb-item-time{flex-shrink:0;font-size:11px;font-weight:600;color:#9eaad0;letter-spacing:.02em}
+  .gb-item-msg{margin-top:4px;font-size:13.5px;line-height:1.5;color:#eef1fb;white-space:pre-wrap;overflow-wrap:anywhere}
+  .gb-item-msg.empty{font-size:12.5px;color:#8e99bd}
+  .gb-item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;min-height:30px}
+  .gb-reply-count{font-size:11.5px;font-weight:700;color:#c9b46d}
+  .gb-reply-btn{appearance:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(245,208,97,.1);color:var(--gold-pale);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .gb-reply-btn:active{transform:scale(.94)}
+  .gb-replies{margin-top:7px;padding-left:10px;border-left:2px solid rgba(212,175,55,.36);display:flex;flex-direction:column;gap:7px}
+  .gb-reply{padding:8px 10px;border-radius:11px;background:rgba(22,37,90,.6);border:1px solid rgba(150,175,255,.16)}
+  .gb-reply-top{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font-size:12.5px;line-height:1.4}
+  .gb-reply-to{font-weight:800;color:#ffe08a;overflow-wrap:anywhere}
+  .gb-reply-nick{font-weight:700;color:#e8ecf8;overflow-wrap:anywhere}
+  .gb-reply-time{margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:600;color:#9eaad0}
+  .gb-reply-msg{margin-top:3px;font-size:13px;line-height:1.5;color:#eef1fb;white-space:pre-wrap;overflow-wrap:anywhere}
 
   /* 모바일: 가상 키패드가 올라와도 '남기기' 버튼이 보이도록 상단 정렬·컴팩트 배치 */
   @media (max-width:600px){
     .gb-backdrop{align-items:flex-start;justify-content:center;padding:max(14px, env(safe-area-inset-top)) 14px 14px}
-    .gb-dialog{width:min(100%, 380px);padding:16px 18px 16px;border-radius:18px}
+    .gb-dialog{width:min(100%, 380px);max-height:100%;padding:16px 18px 14px;border-radius:18px}
     .gb-dialog::before{border-radius:18px}
     .gb-close{top:8px;right:8px;width:32px;height:32px;font-size:15px}
     .gb-eyebrow{margin:0 0 2px;font-size:11px;line-height:1.2}
@@ -802,6 +847,20 @@
     .gb-textarea{min-height:56px;height:56px;padding:8px 12px;font-size:15px;line-height:1.4}
     .gb-msg{margin:6px 0 0;min-height:16px;font-size:12px;line-height:1.3}
     .gb-submit{height:44px;margin-top:8px;font-size:16px}
+    .gb-reply-note{margin-top:8px;padding:6px 8px;font-size:12px}
+    .gb-replybar{margin:0 28px 8px 0;padding:6px 7px 6px 10px;font-size:12.5px}
+    .gb-reply-cancel{height:28px;padding:0 10px}
+    .gb-list-head{margin-top:10px;padding-top:9px}
+    .gb-list-title{font-size:13px}
+    .gb-list-refresh{height:28px;padding:0 9px;font-size:12px}
+    .gb-list{max-height:40dvh;margin-top:7px}
+    .gb-item{padding:9px 10px;border-radius:12px;margin-bottom:7px}
+    .gb-item-nick{font-size:13.5px}
+    .gb-item-msg{font-size:13px}
+    .gb-item-foot{min-height:28px}
+    .gb-reply-btn{height:28px;padding:0 11px}
+    .gb-reply{padding:7px 9px}
+    .gb-reply-msg{font-size:12.5px}
   }
 
   @media (max-height:600px){
@@ -1179,7 +1238,11 @@
 <div class="gb-backdrop" id="gbBackdrop" aria-hidden="true">
   <div class="gb-dialog" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
     <button class="gb-close" id="gbClose" type="button" aria-label="닫기">✕</button>
-    <p class="gb-eyebrow">2027 새해 방명록</p>
+    <div class="gb-replybar" id="gbReplyBar" role="status" aria-live="polite">
+      <span id="gbReplyText"></span>
+      <button class="gb-reply-cancel" id="gbReplyCancel" type="button">취소</button>
+    </div>
+    <p class="gb-eyebrow">2027 새해 방명록<span class="gb-host" id="gbHostBadge" hidden>강사</span></p>
     <h2 class="gb-title" id="gbTitle">새해 인사를 남겨 주세요</h2>
     <label class="gb-label" for="gbNickname">나는 누구일까요? (별명 또는 한 줄 소개 · 15자 이내)</label>
     <div class="gb-field">
@@ -1187,10 +1250,16 @@
         placeholder="예: 만돌이, AI반 단발머리, 충고 후배">
       <span class="gb-count" id="gbCount" aria-live="polite">0/15</span>
     </div>
-    <label class="gb-label" for="gbMessage">새해 덕담 한마디 (선택)</label>
+    <label class="gb-label" for="gbMessage" id="gbMessageLabel">새해 덕담 한마디 (선택)</label>
     <textarea class="gb-textarea" id="gbMessage" rows="2" maxlength="200" placeholder="새해 덕담을 한마디 적어 주세요 (선택)"></textarea>
     <p class="gb-msg" id="gbMsg" role="status" aria-live="polite"></p>
     <button class="btn gb-submit" id="gbSubmit" type="button">남기기</button>
+    <p class="gb-reply-note" id="gbReplyNote">💬 시디놀 임만식 님이 곧 답장을 달아드립니다. 다시 들어와 확인해 보세요!</p>
+    <div class="gb-list-head">
+      <p class="gb-list-title">이전 방명록 (<span id="gbListCount">0</span>)</p>
+      <button class="gb-list-refresh" id="gbListRefresh" type="button">↻ 새로고침</button>
+    </div>
+    <div class="gb-list" id="gbList" aria-live="polite"></div>
   </div>
 </div>
 
@@ -1224,6 +1293,15 @@
   var gbMessage = document.getElementById('gbMessage');
   var gbMsg = document.getElementById('gbMsg');
   var gbSubmit = document.getElementById('gbSubmit');
+  var gbReplyBar = document.getElementById('gbReplyBar');
+  var gbReplyText = document.getElementById('gbReplyText');
+  var gbReplyCancel = document.getElementById('gbReplyCancel');
+  var gbHostBadge = document.getElementById('gbHostBadge');
+  var gbTitleEl = document.getElementById('gbTitle');
+  var gbMessageLabel = document.getElementById('gbMessageLabel');
+  var gbList = document.getElementById('gbList');
+  var gbListCount = document.getElementById('gbListCount');
+  var gbListRefresh = document.getElementById('gbListRefresh');
   var orbitG = document.getElementById('orbitStars');
   var shareBtn = document.getElementById('shareBtn');
   var shareStatus = document.getElementById('shareStatus');
@@ -2622,6 +2700,12 @@
   var gbLastFocus = null;
   var gbSending = false;
   var GB_MAX = 15;
+  var GB_HOST_DEFAULT = '시디놀 임만식';
+  var gbReplyTarget = null;   // { id, nickname } — 대댓글을 다는 대상 원댓글
+  var gbListItems = [];
+  var gbListTotal = 0;
+  var gbListState = 'idle';   // idle | loading | ready | unsupported | error
+  var gbListReq = 0;
 
   function gbUpdateCount(){
     var len = gbNickname.value.length;
@@ -2635,12 +2719,46 @@
     gbMsg.classList.toggle('ok', !!ok);
   }
 
+  function gbEsc(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function gbFmtTime(s){
+    var m = /^(\d{4})[-.](\d{1,2})[-.](\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    return m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
+  }
+
+  // 대댓글 모드: 상단 배너·제목·버튼 글씨를 바꾼다
+  function setGbReply(target){
+    gbReplyTarget = target;
+    gbReplyText.textContent = '@' + target.nickname + ' 님에게 답글 남기는 중';
+    gbReplyBar.classList.add('show');
+    gbTitleEl.textContent = '답글을 남겨 주세요';
+    gbMessageLabel.textContent = '답글 내용 (200자 이내)';
+    gbMessage.placeholder = target.nickname + ' 님에게 한마디 적어 주세요';
+    gbSubmit.textContent = '답글 달기';
+    gbSetMsg('', false);
+    gbMessage.classList.remove('invalid');
+  }
+  function clearGbReply(){
+    gbReplyTarget = null;
+    gbReplyBar.classList.remove('show');
+    gbReplyText.textContent = '';
+    gbTitleEl.textContent = '새해 인사를 남겨 주세요';
+    gbMessageLabel.textContent = '새해 덕담 한마디 (선택)';
+    gbMessage.placeholder = '새해 덕담을 한마디 적어 주세요 (선택)';
+    if (gbSubmit && gbSubmit.textContent !== '남기는 중…') gbSubmit.textContent = '남기기';
+  }
+
   // 가상 키패드가 올라오면 보이는 영역(visualViewport) 안에 모달을 맞춘다
   function syncGbViewport(){
     var vv = window.visualViewport;
     if (!gbBackdrop.classList.contains('open')) return;
     if (!vv){
       gbBackdrop.style.top = ''; gbBackdrop.style.bottom = ''; gbBackdrop.style.height = '';
+      gbBackdrop.classList.remove('gb-kbd');
       return;
     }
     var h = Math.round(vv.height);
@@ -2648,12 +2766,15 @@
     gbBackdrop.style.top = t + 'px';
     gbBackdrop.style.bottom = 'auto';
     gbBackdrop.style.height = h + 'px';
+    // 가상 키패드가 올라와 화면이 크게 줄면 목록은 잠시 접어 입력칸만 남긴다
+    gbBackdrop.classList.toggle('gb-kbd', (window.innerHeight - h) > 140);
     gbBackdrop.scrollTop = 0;
   }
   function resetGbViewport(){
     gbBackdrop.style.top = '';
     gbBackdrop.style.bottom = '';
     gbBackdrop.style.height = '';
+    gbBackdrop.classList.remove('gb-kbd');
     gbBackdrop.scrollTop = 0;
   }
   function gbFocus(el){
@@ -2672,13 +2793,25 @@
     gbLastFocus = document.activeElement;
     gbSetMsg('', false);
     gbNickname.classList.remove('invalid');
+    gbMessage.classList.remove('invalid');
+    clearGbReply();
+    var focusEl = gbNickname;
+    if (shareMode){
+      // 카톡 공유 모드(?share=1): 만식 님(강사) 모드 — 별명 기본값 + 강사 배지, role은 host로 전송
+      gbHostBadge.hidden = false;
+      if (!gbNickname.value.trim()) gbNickname.value = GB_HOST_DEFAULT;
+      if (gbNickname.value.trim() === GB_HOST_DEFAULT) focusEl = gbMessage;
+    } else {
+      gbHostBadge.hidden = true;
+    }
     gbUpdateCount();
     gbBackdrop.classList.add('open');
     gbBackdrop.setAttribute('aria-hidden', 'false');
     syncGbViewport();
-    gbFocus(gbNickname);
+    gbFocus(focusEl);
+    gbLoadList();
     setTimeout(function(){
-      if (gbBackdrop.classList.contains('open')){ syncGbViewport(); gbFocus(gbNickname); }
+      if (gbBackdrop.classList.contains('open')){ syncGbViewport(); gbFocus(focusEl); }
     }, 260);
   }
 
@@ -2686,19 +2819,147 @@
     if (gbSending) return;
     gbBackdrop.classList.remove('open');
     gbBackdrop.setAttribute('aria-hidden', 'true');
+    clearGbReply();
     resetGbViewport();
     if (gbLastFocus && gbLastFocus.focus){ try { gbLastFocus.focus(); } catch (e){} }
+  }
+
+  /* ── 이전 방명록 목록 불러오기 · 그리기 ── */
+  function gbLoadList(focusId){
+    if (!GUESTBOOK_URL){
+      gbListState = 'unsupported';
+      gbListItems = [];
+      gbListTotal = 0;
+      gbRenderList();
+      return;
+    }
+    var req = ++gbListReq;
+    if (!gbListItems.length){
+      gbListState = 'loading';
+      gbRenderList();
+    }
+    gbListRefresh.disabled = true;
+    fetch(GUESTBOOK_URL, { method: 'GET', redirect: 'follow', cache: 'no-store' })
+      .then(function(res){ return res.text(); })
+      .then(function(text){
+        if (req !== gbListReq) return;
+        gbListRefresh.disabled = false;
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+        if (!data || data.ok !== true){
+          gbListState = 'error';
+          gbRenderList();
+          return;
+        }
+        if (!Array.isArray(data.items)){
+          // 구버전 Code.gs가 아직 배포된 경우: 오류 대신 부드러운 안내
+          gbListState = 'unsupported';
+          gbListItems = [];
+          gbListTotal = 0;
+          gbRenderList();
+          return;
+        }
+        gbListItems = data.items;
+        gbListTotal = (typeof data.count === 'number') ? data.count : data.items.length;
+        gbListState = 'ready';
+        gbRenderList();
+        if (focusId){
+          var el = gbList.querySelector('.gb-item[data-id="' + String(focusId).replace(/[^0-9]/g, '') + '"]');
+          if (el && el.scrollIntoView){ try { el.scrollIntoView({ block: 'nearest' }); } catch (err){} }
+        } else {
+          gbList.scrollTop = 0;
+        }
+      })
+      .catch(function(){
+        if (req !== gbListReq) return;
+        gbListRefresh.disabled = false;
+        gbListState = 'error';
+        gbRenderList();
+      });
+  }
+
+  function gbItemHtml(it){
+    var replies = Array.isArray(it.replies) ? it.replies : [];
+    var host = it.role === 'host';
+    var h = '<article class="gb-item" data-id="' + gbEsc(it.id) + '">';
+    h += '<div class="gb-item-top"><div class="gb-item-nick">' +
+         (host ? '<span class="gb-host">강사</span>' : '') + gbEsc(it.nickname) +
+         '</div><div class="gb-item-time">' + gbEsc(gbFmtTime(it.stamp)) + '</div></div>';
+    if (it.message){
+      h += '<div class="gb-item-msg">' + gbEsc(it.message) + '</div>';
+    } else {
+      h += '<div class="gb-item-msg empty">덕담 없음</div>';
+    }
+    h += '<div class="gb-item-foot"><span class="gb-reply-count">' +
+         (replies.length ? '답글 ' + replies.length : '') + '</span>' +
+         '<button class="gb-reply-btn" type="button" data-id="' + gbEsc(it.id) + '" data-nick="' + gbEsc(it.nickname) +
+         '" aria-label="' + gbEsc(it.nickname) + ' 님에게 답글 달기">답글</button></div>';
+    if (replies.length){
+      h += '<div class="gb-replies">';
+      for (var i = 0; i < replies.length; i++){
+        var r = replies[i] || {};
+        var rhost = r.role === 'host';
+        h += '<div class="gb-reply">' +
+             '<div class="gb-reply-top"><span class="gb-reply-to">@' + gbEsc(r.replyTo || it.nickname) + '</span>' +
+             '<span class="gb-reply-nick">' + (rhost ? '<span class="gb-host">강사</span>' : '') + gbEsc(r.nickname) + '</span>' +
+             '<span class="gb-reply-time">' + gbEsc(gbFmtTime(r.stamp)) + '</span></div>' +
+             '<div class="gb-reply-msg">' + gbEsc(r.message) + '</div>' +
+             '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</article>';
+    return h;
+  }
+
+  function gbRenderList(){
+    if (gbListState === 'loading' && !gbListItems.length){
+      gbListCount.textContent = '…';
+      gbList.innerHTML = '<p class="gb-list-note">이전 방명록을 불러오는 중…</p>';
+      return;
+    }
+    if (gbListState === 'unsupported'){
+      gbListCount.textContent = '0';
+      gbList.innerHTML = '<p class="gb-list-note">아직 불러올 방명록 목록이 없거나 준비 중입니다</p>';
+      return;
+    }
+    if (gbListState === 'error'){
+      gbListCount.textContent = String(gbListTotal || 0);
+      gbList.innerHTML = '<p class="gb-list-note">목록을 불러오지 못했습니다.<br>잠시 후 새로고침을 눌러 주세요.</p>';
+      return;
+    }
+    if (gbListState === 'idle'){
+      gbListCount.textContent = '0';
+      gbList.innerHTML = '';
+      return;
+    }
+    if (!gbListItems.length){
+      gbListCount.textContent = '0';
+      gbList.innerHTML = '<p class="gb-list-note">아직 남겨진 방명록이 없어요.<br>첫 새해 인사를 남겨 보세요.</p>';
+      return;
+    }
+    gbListCount.textContent = String(gbListTotal || gbListItems.length);
+    var html = '';
+    for (var i = 0; i < gbListItems.length; i++) html += gbItemHtml(gbListItems[i]);
+    gbList.innerHTML = html;
   }
 
   function submitGuestbook(){
     if (gbSending) return;
     var nickname = gbNickname.value.replace(/\s+/g, ' ').trim();
     var message = gbMessage.value.replace(/[ \t]+/g, ' ').trim();
+    var reply = gbReplyTarget;
 
     if (!nickname){
       gbNickname.classList.add('invalid');
       gbSetMsg('별명 또는 한 줄 소개를 적어 주세요.', false);
       try { gbNickname.focus(); } catch (e){}
+      return;
+    }
+    if (reply && !message){
+      gbMessage.classList.add('invalid');
+      gbSetMsg('답글 내용을 적어 주세요.', false);
+      try { gbMessage.focus(); } catch (e){}
       return;
     }
     if (nickname.length > GB_MAX) nickname = nickname.slice(0, GB_MAX);
@@ -2711,38 +2972,47 @@
       return;
     }
 
+    var payload = { nickname: nickname, message: message, role: shareMode ? 'host' : 'guest' };
+    if (reply){ payload.parentRow = reply.id; payload.replyTo = reply.nickname; }
+
     gbSending = true;
     gbSubmit.disabled = true;
-    gbSubmit.textContent = '남기는 중…';
+    gbSubmit.textContent = reply ? '답글 다는 중…' : '남기는 중…';
     gbSetMsg('', false);
 
     fetch(GUESTBOOK_URL, {
       method: 'POST',
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({ nickname: nickname, message: message }),
+      body: JSON.stringify(payload),
       redirect: 'follow'
     }).then(function(res){
       return res.json();
     }).then(function(data){
       gbSending = false;
       gbSubmit.disabled = false;
-      gbSubmit.textContent = '남기기';
       if (!data || data.ok !== true) throw new Error((data && data.message) || 'failed');
-      gbNickname.value = '';
+      var wasReply = !!reply;
+      var parentId = reply ? reply.id : 0;
       gbMessage.value = '';
+      gbMessage.classList.remove('invalid');
+      if (!shareMode) gbNickname.value = '';
       gbUpdateCount();
-      gbSetMsg('', false);
-      gbBackdrop.classList.remove('open');
-      gbBackdrop.setAttribute('aria-hidden', 'true');
-      resetGbViewport();
-      showToast('방명록에 기록되었습니다!');
-    }).catch(function(){
+      clearGbReply();
+      gbSetMsg(wasReply ? '답글을 남겼습니다!' : '방명록에 기록되었습니다!', true);
+      showToast(wasReply ? '답글을 남겼습니다!' : '방명록에 기록되었습니다!');
+      gbLoadList(parentId);
+    }).catch(function(err){
       gbSending = false;
       gbSubmit.disabled = false;
-      gbSubmit.textContent = '남기기';
-      gbSetMsg('방명록을 남기지 못했습니다. 잠시 후 다시 시도해 주세요.', false);
+      gbSubmit.textContent = gbReplyTarget ? '답글 달기' : '남기기';
+      var msg = (err && err.message) ? err.message : '';
+      if (!/[가-힣]/.test(msg)) msg = wasFailMsg(gbReplyTarget);
+      gbSetMsg(msg, false);
       showToast('방명록을 남기지 못했습니다');
     });
+  }
+  function wasFailMsg(reply){
+    return reply ? '답글을 남기지 못했습니다. 잠시 후 다시 시도해 주세요.' : '방명록을 남기지 못했습니다. 잠시 후 다시 시도해 주세요.';
   }
 
   btnGuestbook.addEventListener('click', openGuestbook);
@@ -2755,6 +3025,27 @@
   gbNickname.addEventListener('keydown', function(e){
     if (e.key === 'Enter'){ e.preventDefault(); try { gbMessage.focus(); } catch (err){} }
   });
+  gbMessage.addEventListener('input', function(){
+    gbMessage.classList.remove('invalid');
+    if (gbMsg.textContent) gbSetMsg('', false);
+  });
+  gbReplyCancel.addEventListener('click', function(){
+    clearGbReply();
+    gbSetMsg('', false);
+    gbFocus(gbNickname.value.trim() ? gbMessage : gbNickname);
+  });
+  gbList.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.gb-reply-btn') : null;
+    if (!btn) return;
+    var id = parseInt(btn.getAttribute('data-id'), 10);
+    var nick = btn.getAttribute('data-nick') || '';
+    if (!id) return;
+    setGbReply({ id: id, nickname: nick });
+    gbMessage.value = '';
+    gbFocus(gbMessage);
+    setTimeout(syncGbViewport, 60);
+  });
+  gbListRefresh.addEventListener('click', function(){ gbLoadList(); });
   gbSubmit.addEventListener('click', submitGuestbook);
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && gbBackdrop.classList.contains('open')) closeGuestbook();
